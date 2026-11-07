@@ -1,0 +1,67 @@
+@* One day card for UC-02 (decisions 3-6). The "Heute" card is the one that receives
+   CurrentConditions — see the wiring in Components/Pages/Weather.razor. *@
+@using System.Globalization
+
+<div class="card h-100">
+    <div class="card-header">@Header</div>
+    <div class="card-body">
+        <p class="card-text">
+            <i class="bi @CloudCoverDisplay.Icon" aria-hidden="true"></i>
+            <span>@CloudCoverDisplay.Label</span>
+        </p>
+        @if (CurrentConditions is not null)
+        {
+            @* UC-02 step 2: current temperature is shown for today only. *@
+            <p class="card-text">Aktuell @Format(CurrentConditions.Temperature.Celsius) °C</p>
+        }
+        <p class="card-text">
+            Min @Format(DailyForecast.MinTemperature.Celsius) °C /
+            Max @Format(DailyForecast.MaxTemperature.Celsius) °C
+        </p>
+        <p class="card-text">Wind bis @Format(DailyForecast.WindPeak.KilometersPerHour) km/h</p>
+        <p class="card-text">Böen bis @Format(DailyForecast.GustPeak.KilometersPerHour) km/h</p>
+        @if (DailyForecast.UvIndex is { } uvIndex)
+        {
+            @* UC-04: UV index with the German sunscreen recommendation (decision 6). *@
+            <p class="card-text">UV-Index @Format(uvIndex.Value)</p>
+            @if (DailyForecast.SunscreenRecommendation is { } recommendation)
+            {
+                <p class="card-text">@recommendation.Text</p>
+            }
+        }
+        else
+        {
+            @* EC-02b: UV index missing in the provider response — no recommendation. *@
+            <p class="card-text">UV-Index: keine Angabe</p>
+        }
+    </div>
+</div>
+
+@code {
+    private const string DATE_FORMAT = "dddd, dd.MM.";
+    private const string NUMBER_FORMAT = "F0";
+
+    // Decision 3: all dates and numbers on the card use the German culture.
+    private static readonly CultureInfo Culture = CultureInfo.GetCultureInfo("de-DE");
+
+    [Parameter, EditorRequired] public DailyForecast DailyForecast { get; set; } = default!;
+    [Parameter] public CurrentConditions? CurrentConditions { get; set; }
+
+    // Decision 3: "Heute" for the today card, otherwise the German weekday and date.
+    private string Header => CurrentConditions is not null
+        ? "Heute"
+        : DailyForecast.Date.ToString(DATE_FORMAT, Culture);
+
+    // Decision 5: Bootstrap Icons class and German label per CloudCoverLevel.
+    private (string Icon, string Label) CloudCoverDisplay => DailyForecast.CloudCover.Level switch
+    {
+        CloudCoverLevel.Clear => ("bi-sun", "Klar"),
+        CloudCoverLevel.Fair => ("bi-cloud-sun", "Heiter"),
+        CloudCoverLevel.Cloudy => ("bi-cloud", "Bewölkt"),
+        CloudCoverLevel.Overcast => ("bi-clouds", "Bedeckt"),
+        _ => throw new ArgumentOutOfRangeException(nameof(DailyForecast), DailyForecast.CloudCover.Level, "Unknown cloud cover level."),
+    };
+
+    // Decision 4 / UC-02: values are formatted with 0 decimals in de-DE.
+    private static string Format(double value) => value.ToString(NUMBER_FORMAT, Culture);
+}

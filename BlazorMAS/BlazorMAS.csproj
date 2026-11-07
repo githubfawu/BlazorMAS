@@ -7,4 +7,14 @@
     <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
   </PropertyGroup>
 
+  <ItemGroup>
+    <!-- bUnit component tests (S09) render the internal Razor components directly. -->
+    <InternalsVisibleTo Include="BlazorMAS.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\BlazorMAS.Application\BlazorMAS.Application.csproj" />
+    <ProjectReference Include="..\BlazorMAS.Infrastructure\BlazorMAS.Infrastructure.csproj" />
+  </ItemGroup>
+
 </Project>

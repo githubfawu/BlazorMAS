@@ -1,0 +1,108 @@
+@implements IDisposable
+@using BlazorMAS.Domain.Exceptions
+@inject ILocationSearchService LocationSearchService
+@inject ILogger<LocationSearch> Logger
+
+<input type="search"
+       class="form-control"
+       placeholder="Ort oder Postleitzahl"
+       aria-label="Ort oder Postleitzahl"
+       @oninput="OnSearchInputAsync" />
+
+@if (_error is not null)
+{
+    <div class="alert alert-danger mt-2" role="alert">@_error</div>
+}
+@if (_noResultHint)
+{
+    <p class="mt-2">Kein Ort gefunden</p>
+}
+@if (_locations.Count > 0)
+{
+    <ul class="list-group mt-2">
+        @foreach (var location in _locations)
+        {
+            <li class="list-group-item p-0">
+                <button type="button" class="btn btn-link w-100 text-start"
+                        @onclick="() => SelectLocationAsync(location)">
+                    @FormatDisplayName(location)
+                </button>
+            </li>
+        }
+    </ul>
+}
+
+@code {
+    public const int DEBOUNCE_MILLISECONDS = 300;
+
+    private const string PROVIDER_UNAVAILABLE_MESSAGE =
+        "Die Ortssuche ist derzeit nicht verfügbar. Bitte versuchen Sie es später erneut.";
+
+    [Parameter] public EventCallback<Location> OnLocationSelected { get; set; }
+
+    private IReadOnlyList<Location> _locations = [];
+    private CancellationTokenSource? _searchCts;
+    private bool _noResultHint;
+    private string? _error;
+
+    private async Task OnSearchInputAsync(ChangeEventArgs e)
+    {
+        // SECURITY: review required — free text is sent to the external geocoding provider.
+        var text = e.Value?.ToString() ?? string.Empty;
+
+        // Decision 4: debounce each keystroke, cancelling the previous pending search.
+        _searchCts?.Cancel();
+        _searchCts?.Dispose();
+        _searchCts = new CancellationTokenSource();
+        var token = _searchCts.Token;
+
+        try
+        {
+            await Task.Delay(DEBOUNCE_MILLISECONDS, token);
+
+            // EC-01a: text shorter than LocationQuery.MIN_LENGTH returns an empty list without a provider call.
+            var results = await LocationSearchService.SearchLocationAsync(text, token);
+
+            // UC-01, EC-01d: show name, region and country per Location.
+            _locations = results;
+            _noResultHint = results.Count == 0 && LocationQuery.Create(text) is not null;
+            _error = null;
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        {
+            return;
+        }
+        catch (WeatherProviderUnavailableException ex)
+        {
+            // Decision 6: catch only this exception; never log the search text.
+            Logger.LogWarning(ex, "Location search failed because the weather provider is unavailable.");
+            _locations = [];
+            _noResultHint = false;
+            _error = PROVIDER_UNAVAILABLE_MESSAGE;
+        }
+
+        StateHasChanged();
+    }
+
+    private async Task SelectLocationAsync(Location location)
+    {
+        // Decision 4: clear the result list after a location is selected.
+        _locations = [];
+        _noResultHint = false;
+        await OnLocationSelected.InvokeAsync(location);
+    }
+
+    /// <summary>
+    /// Builds the disambiguating display text "Name, Region, Country" (EC-01d);
+    /// the region is omitted when empty.
+    /// </summary>
+    private static string FormatDisplayName(Location location) =>
+        string.Join(", ", new[] { location.Name, location.Region, location.Country }.Where(static part => !string.IsNullOrEmpty(part)));
+
+    public void Dispose()
+    {
+        _searchCts?.Cancel();
+        _searchCts?.Dispose();
+        _searchCts = null;
+    }
+}
