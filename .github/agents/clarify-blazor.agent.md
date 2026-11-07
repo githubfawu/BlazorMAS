@@ -94,7 +94,7 @@ date: {date}
 - **Precondition:** {precondition}
 - **Steps:** {numbered steps}
 - **Success:** {outcome}
-- **Test derivation:**
+- **Test derivation:** (keep this format: one line per ID, starting with HAPPY PATH or the EC ID, then →, then the test name in backticks — `.github/scripts/Expand-SliceContext.ps1` parses it)
   - HAPPY PATH → `{Aggregate}_UC01_{Scenario}_Returns{Expected}`
   - EC-01a: {edge case} → `{Aggregate}_EC01a_When{Condition}_Throws{Exception}`
 

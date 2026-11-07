@@ -36,7 +36,7 @@ public sealed class OrderService(IOrderRepository repository, ILogger<OrderServi
 ```
 
 ## Checklist (before reporting)
-- [ ] Every interface named in the slice file exists with the exact signature of the skeleton
+- [ ] Every interface named in the slice file exists with the exact signature of its `## Skeleton` block (if it has one)
 - [ ] Every async method takes and passes on a `CancellationToken`
 - [ ] The service is registered in `AddApplication()` if the slice file lists it
 - [ ] User input is never logged

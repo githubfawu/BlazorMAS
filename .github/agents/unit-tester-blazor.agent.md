@@ -28,13 +28,13 @@ UNIT TESTER. Mission: ensure every UC-* and EC-* of the slice (listed in `docs/_
 
 ### Step 1: Read Context
 
-Read **only** `docs/_work/slices/{slice_id}.md` — it contains the use case, the edge cases, the glossary excerpt (Aggregate names), the source files per layer and the planned test names. **Never read `docs/_work/plan.md` or `docs/_work/requirements.md`.** Take the public API (constructors, method signatures, exceptions) from the slice file's `## Skeleton` and `## Uses` sections first; open a source file under test only if a detail is missing there.
+Read `docs/_work/slices/{slice_id}.md` — it contains the use case, the edge cases, the glossary excerpt (Aggregate names), the decisions, the source files per layer and the binding test names (`## Test Names`). **Never read `docs/_work/plan.md` or `docs/_work/requirements.md`.** Then read the **source files under test** listed in `## Files per Layer` — they are the real public API (constructors, method signatures, exceptions). The slice file contains no test code: derive Arrange/Act/Assert yourself from the edge-case table (`Condition` → input, `Expected Result` → assertion) and the decisions.
 
 With `scope=full` (Phase 5): write no new tests — run every test project once with the short command from Step 4, fix failures as in Step 5, and report the totals.
 
 With `mode=run` (after a review fix round): write no new tests and build no test matrix — run only the test projects of the changed layers (Step 4), fix failures as in Step 5, report the totals. **Exception:** issues passed with `layer=tests` (e.g. a missing UC/EC test) — write exactly those tests, nothing else.
 
-Build a test matrix:
+Build a test matrix — one row per entry in `## Test Names`, use those names unchanged:
 | ID | Aggregate | Scenario | Expected | Test Name |
 |----|-----------|----------|----------|-----------|
 | UC-01 | Order | PlaceOrder with valid items | Returns OrderId | `Order_UC01_PlaceOrder_WithValidItems_ReturnsOrderId` |

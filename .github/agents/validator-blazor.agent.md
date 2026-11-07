@@ -50,7 +50,7 @@ phase5:
   documenter(finalize): files=[README.md, architecture.md, decisions.md], archived=yes
 ```
 
-`cause` values: `implementer` (deviated from skeleton/checklist or own bug in a TODO body), `skeleton` (the slice file prescribed the defect, omitted a needed case, or its `## Uses` section listed a wrong or missing signature), `requirement` (new or changed human requirement), `environment` (tooling, SDK, network). The planner is **not scored**; `skeleton` causes are only listed. Verify each `cause` against the slice file before using it — if the skeleton shows the implementer did deviate, reattribute to `implementer` and say so.
+`cause` values: `implementer` (deviated from skeleton/decisions/checklist, misread an edge-case row, or own bug in a TODO body or self-designed file), `skeleton` (the slice file prescribed the defect, left a needed decision open, or its `## Uses` section listed a wrong or missing file), `requirement` (new or changed human requirement), `environment` (tooling, SDK, network). The planner is **not scored**; `skeleton` causes are only listed. Verify each `cause` against the slice file before using it — if the skeleton shows the implementer did deviate, reattribute to `implementer` and say so.
 
 If `run_log` is missing or incomplete,
 
@@ -64,7 +64,7 @@ If `run_log` is missing or incomplete,
 
 1. `{docs_folder}/requirements.md` — DDD glossary, UC-*/EC-* IDs, security-sensitive flags
 2. `{docs_folder}/plan.md` — slices and expected artefacts per layer
-2a. `docs/_work/slices/*.md` — the `## Skeleton` and `## Reference` sections the implementer had to follow
+2a. `docs/_work/slices/*.md` — the `## Skeleton`, `## Decisions`, `## Critical code` and `## Reference` sections the implementer had to follow
 3. All source files listed in `plan.md` (Domain, Application, Infrastructure, UI)
 4. All test files under `MAS_BlazorWebApp.*.Tests/`
 5. All files in `{docs_folder}` and any ADR referenced from it
@@ -102,7 +102,7 @@ How to apply it in Steps 2–5:
 | XML docs & logging | Public APIs documented per `xml-documentation`; `ILogger<T>` with structured templates, no PII |
 | DDD naming | Types, methods and pages match the glossary 1:1; use-case names, not generic CRUD |
 | Maintainability | Method length (≤80 lines), complexity, nesting, SRP, duplication, magic values, testability (seams via interfaces), KISS (no unrequested abstractions) |
-| Skeleton adherence | Compare with the `## Skeleton` section of each slice file: names, signatures, constants and exceptions unchanged; **Critical code** copied verbatim; no `NotImplementedException`/`TODO` left. A deviation that caused a defect is 🟠 high |
+| Skeleton adherence | Compare with the slice files: contract names, signatures, constants and exceptions from `## Skeleton` unchanged; `## Decisions` followed; `## Critical code` copied verbatim; no `NotImplementedException`/`TODO` left. Files without a skeleton block are judged only by the edge cases and conventions. A deviation that caused a defect is 🟠 high; a choice listed under `Assumptions` in the implementer report that the slice file left open is not a deviation |
 | Layer checklist | The items of the `Checklist` in `.github/implementer-layers/{layer}.md` are met in the produced files |
 | Rework needed | Count only fix cycles and build errors with `cause=implementer` in `run_log`. Each Gate-3 fix cycle caused by the implementer is 🔴 critical (it costs strong-model calls); build errors repaired by `build-fixer` are 🟡 medium per slice. Causes `skeleton`, `requirement` or `environment` are **not deducted** — list them under "Not attributed" in the report |
 
@@ -197,7 +197,7 @@ overall_score: {N}
 | Fix ID | Slice/Layer | Cause | Defect |
 
 ## Efficiency
-| Batch | Fix cycles (implementer / other) | Strong calls | Local calls |
+| Batch | Fix cycles (implementer / other) | Strong calls | Local calls | Slice file chars written by planner (skeleton + critical) |
 
 ## implementer-blazor — {N}/10
 ### Strengths

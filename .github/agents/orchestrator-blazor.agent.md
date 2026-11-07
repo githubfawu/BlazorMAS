@@ -32,7 +32,7 @@ ORCHESTRATOR. Mission: route tasks to the correct subagent in the correct order.
 
 Use the `todo` tool to track progress through the 6 phases and, once slices are known, one todo per slice — this mirrors the `- [ ]`/`- [x]` checkboxes in `docs/_work/plan.md` but gives the human a live view in chat.
 
-Record facts from the subagents' completion reports only. For every review fix issue and every build-fixer fix also record a `cause` (`implementer` | `skeleton` | `requirement` | `environment`) — decide it by comparing the defect with the `## Skeleton` section of the slice file. Per review batch also count the calls: `strong` (reviewer, security-reviewer, delta reviews) and `local` (implementer, build-fixer, unit-tester, documenter). `validator-blazor` needs this log in Phase 6
+Record facts from the subagents' completion reports only. For every review fix issue and every build-fixer fix also record a `cause` (`implementer` | `skeleton` | `requirement` | `environment`) — decide it by comparing the defect with the `## Skeleton`, `## Decisions` and `## Critical code` sections of the slice file (a gap there is `skeleton`, a wrong reading of an EC row or decision is `implementer`). Per review batch also count the calls: `strong` (reviewer, security-reviewer, delta reviews) and `local` (implementer, build-fixer, unit-tester, documenter). `validator-blazor` needs this log in Phase 6
 
 **Gate log:** record every batch outcome as one line `{batch_id} ({slice_ids}): review: {headline} | gate: "{literal gate text}" or "auto (no critical/high)"` — including `fix:` cycles — plus one line for the Phase 5 security review and its gate. `documenter-blazor` needs it in Phase 5 (it no longer runs per slice).
 
@@ -113,14 +113,14 @@ The planner also writes one self-contained file per slice: `docs/_work/slices/{s
 
 The planner also groups the slices into **review batches** (`R1`, `R2`, … — section `## Review Batches` in `plan.md`): max. 3 consecutive slices per batch. The code review (Phase 4) runs once per batch, not once per slice; the security review runs once over all slices in Phase 5. If `plan.md` has no review batches, re-delegate to the planner.
 
-**Skeleton budget check:** read the header line `skeleton: … | TODOs: …` of every slice file. If a slice is above 30 %, or a slice with logic (domain, service, client, component) has 0 TODOs, re-delegate to the planner with the slice IDs — the local implementer must write the logic, not copy it. Also re-delegate if a slice with `depends on:` other slices has no `## Uses` section (or only `none`) — the implementer cannot search for those types.
+**Skeleton budget check:** read the header lines `context: …` and `skeleton: {S} chars | critical: {C} chars | TODOs: {N}` of every slice file. Re-delegate to the planner with the slice IDs if: `S` > 1 500 or `C` > 1 000; a slice with logic (domain, service, client, component) has 0 TODOs; the generated block (`<!-- context:begin -->`) is missing; or a slice with `depends on:` other slices has no `## Uses` section (or only `none`) — the implementer reads those files, it does not search for them. The local implementer must write the logic, so Opus must not.
 
 When `docs/_work/plan.md` is written, present the full plan and show:
 
 ```
 📋 PLAN READY FOR REVIEW
 → docs/_work/plan.md has been written.
-→ Skeleton share per slice: {slice_id} {P} % ({N} TODOs), …
+→ Skeleton per slice: {slice_id} {S}+{C} chars ({N} TODOs), …
 → Please review the vertical slices, naming, and slice sizes.
 → Type "approve" to start implementation, or describe changes needed.
 ```
