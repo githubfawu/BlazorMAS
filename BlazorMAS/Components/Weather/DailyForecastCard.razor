@@ -1,0 +1,57 @@
+@using System.Globalization
+
+<div class="card h-100">
+    <div class="card-header">@FormatHeader()</div>
+    <div class="card-body">
+        @if (CurrentConditions is not null)
+        {
+            <p class="fs-4 mb-1">Aktuell @FormatNumber(CurrentConditions.Temperature.Celsius) °C</p>
+        }
+        <p class="mb-1">Min @FormatNumber(DailyForecast.MinTemperature.Celsius) °C / Max @FormatNumber(DailyForecast.MaxTemperature.Celsius) °C</p>
+        <p class="mb-1"><i class="bi @CloudIcon" aria-hidden="true"></i> @CloudLabel</p>
+        <p class="mb-1">Wind bis @FormatNumber(DailyForecast.WindPeak.KilometersPerHour) km/h</p>
+        <p class="mb-1">Böen bis @FormatNumber(DailyForecast.GustPeak.KilometersPerHour) km/h</p>
+        @if (DailyForecast.UvIndex is { } uvIndex)
+        {
+            <p class="mb-1">UV-Index @FormatNumber(uvIndex.Value)</p>
+            @if (DailyForecast.SunscreenRecommendation is { } recommendation)
+            {
+                <p class="mb-0 text-muted">@recommendation.Text</p>
+            }
+        }
+        else
+        {
+            <p class="mb-0">UV-Index: keine Angabe</p>
+        }
+    </div>
+</div>
+
+@code {
+    private static readonly CultureInfo GermanCulture = CultureInfo.GetCultureInfo("de-DE");
+
+    [Parameter, EditorRequired] public DailyForecast DailyForecast { get; set; } = default!;
+    [Parameter] public CurrentConditions? CurrentConditions { get; set; }
+
+    private string CloudIcon => DailyForecast.CloudCover.Level switch
+    {
+        CloudCoverLevel.Clear => "bi-sun",
+        CloudCoverLevel.Fair => "bi-cloud-sun",
+        CloudCoverLevel.Cloudy => "bi-cloud",
+        _ => "bi-clouds"
+    };
+
+    private string CloudLabel => DailyForecast.CloudCover.Level switch
+    {
+        CloudCoverLevel.Clear => "Klar",
+        CloudCoverLevel.Fair => "Heiter",
+        CloudCoverLevel.Cloudy => "Bewölkt",
+        _ => "Bedeckt"
+    };
+
+    // Only the first card receives CurrentConditions, so it is the "today" card.
+    private string FormatHeader() => CurrentConditions is not null
+        ? "Heute"
+        : DailyForecast.Date.ToString("dddd, dd.MM.", GermanCulture);
+
+    private static string FormatNumber(double value) => value.ToString("N0", GermanCulture);
+}

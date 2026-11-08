@@ -1,64 +1,102 @@
 ﻿@page "/weather"
-@attribute [StreamRendering]
+@rendermode InteractiveServer
+@implements IDisposable
+@inject ILogger<Weather> Logger
 
-<PageTitle>Weather</PageTitle>
+<PageTitle>Wetter</PageTitle>
 
-<h1>Weather</h1>
+<h1>Wetter</h1>
 
-<p>This component demonstrates showing data.</p>
+<LocationSearch OnLocationSelected="LoadWeatherForecastAsync" />
 
-@if (forecasts == null)
+@if (_selectedLocation is not null)
 {
-    <p><em>Loading...</em></p>
+    <h2 class="h4">@FormatLocation(_selectedLocation)</h2>
 }
-else
+
+@if (_error is not null)
 {
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Date</th>
-                <th aria-label="Temperature in Celsius">Temp. (C)</th>
-                <th aria-label="Temperature in Fahrenheit">Temp. (F)</th>
-                <th>Summary</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var forecast in forecasts)
-            {
-                <tr>
-                    <td>@forecast.Date.ToShortDateString()</td>
-                    <td>@forecast.TemperatureC</td>
-                    <td>@forecast.TemperatureF</td>
-                    <td>@forecast.Summary</td>
-                </tr>
-            }
-        </tbody>
-    </table>
+    <div class="alert alert-danger" role="alert">@_error</div>
+}
+
+@if (_loading)
+{
+    <p role="status">Wetterdaten werden geladen …</p>
+}
+
+@if (_weatherForecast is not null)
+{
+    <div class="row row-cols-1 row-cols-md-5 g-3">
+        @for (var i = 0; i < _weatherForecast.DailyForecasts.Count; i++)
+        {
+            var dailyForecast = _weatherForecast.DailyForecasts[i];
+            <div class="col">
+                <DailyForecastCard @key="dailyForecast.Date" DailyForecast="dailyForecast"
+                                   CurrentConditions="@(i == 0 ? _weatherForecast.CurrentConditions : null)" />
+            </div>
+        }
+    </div>
 }
 
 @code {
-    private WeatherForecast[]? forecasts;
+    private const string ERROR_MESSAGE = "Die Wetterdaten sind derzeit nicht verfügbar. Bitte versuchen Sie es später erneut.";
 
-    protected override async Task OnInitializedAsync()
+    [Inject] private IWeatherForecastService WeatherForecastService { get; set; } = default!;
+
+    private Location? _selectedLocation;
+    private WeatherForecast? _weatherForecast;
+    private string? _error;
+    private bool _loading;
+    private CancellationTokenSource? _loadCts;
+
+    private async Task LoadWeatherForecastAsync(Location location)
     {
-        // Simulate asynchronous loading to demonstrate streaming rendering
-        await Task.Delay(500);
+        _loadCts?.Cancel();
+        _loadCts?.Dispose();
+        var cts = _loadCts = new CancellationTokenSource();
+        var token = cts.Token;
+        _error = null;
+        _loading = true;
 
-        var startDate = DateOnly.FromDateTime(DateTime.Now);
-        var summaries = new[] { "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching" };
-        forecasts = Enumerable.Range(1, 5).Select(index => new WeatherForecast
+        try
         {
-            Date = startDate.AddDays(index),
-            TemperatureC = Random.Shared.Next(-20, 55),
-            Summary = summaries[Random.Shared.Next(summaries.Length)]
-        }).ToArray();
+            var forecast = await WeatherForecastService.ViewForecastAsync(location, token);
+            if (cts != _loadCts)
+            {
+                return;
+            }
+
+            _weatherForecast = forecast;
+            _selectedLocation = location;
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested) { }
+        catch (WeatherProviderUnavailableException ex)
+        {
+            if (cts != _loadCts)
+            {
+                return;
+            }
+
+            Logger.LogWarning(ex, "Weather forecast could not be loaded because the weather provider is unavailable.");
+            _error = ERROR_MESSAGE;
+        }
+        finally
+        {
+            if (cts == _loadCts)
+            {
+                _loading = false;
+            }
+        }
     }
 
-    private class WeatherForecast
+    public void Dispose()
     {
-        public DateOnly Date { get; set; }
-        public int TemperatureC { get; set; }
-        public string? Summary { get; set; }
-        public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
+        _loadCts?.Cancel();
+        _loadCts?.Dispose();
     }
+
+    private static string FormatLocation(Location location)
+        => string.IsNullOrWhiteSpace(location.Region)
+            ? $"{location.Name}, {location.Country}"
+            : $"{location.Name}, {location.Region}, {location.Country}";
 }
