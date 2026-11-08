@@ -1,0 +1,7 @@
+C:\dev\BlazorMAS\BlazorMAS.Tests\bin\Debug\net10.0\.msCoverageSourceRootsMapping_BlazorMAS.Tests
+C:\dev\BlazorMAS\BlazorMAS.Tests\obj\Debug\net10.0\BlazorMAS.Tests.csproj.AssemblyReference.cache
+C:\dev\BlazorMAS\BlazorMAS.Tests\obj\Debug\net10.0\BlazorMAS.Tests.GeneratedMSBuildEditorConfig.editorconfig
+C:\dev\BlazorMAS\BlazorMAS.Tests\obj\Debug\net10.0\BlazorMAS.Tests.AssemblyInfoInputs.cache
+C:\dev\BlazorMAS\BlazorMAS.Tests\obj\Debug\net10.0\BlazorMAS.Tests.AssemblyInfo.cs
+C:\dev\BlazorMAS\BlazorMAS.Tests\obj\Debug\net10.0\BlazorMAS.Tests.csproj.CoreCompileInputs.cache
+C:\dev\BlazorMAS\BlazorMAS.Tests\obj\Debug\net10.0\BlazorMAS.Tests.sourcelink.json

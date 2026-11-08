@@ -1,0 +1,11 @@
+{
+  "version": 2,
+  "dgSpecHash": "F0P32smtll0=",
+  "success": true,
+  "projectFilePath": "C:\\dev\\BlazorMAS\\BlazorMAS.Application\\BlazorMAS.Application.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\fabri\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\10.0.14\\microsoft.extensions.dependencyinjection.abstractions.10.0.14.nupkg.sha512",
+    "C:\\Users\\fabri\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\10.0.14\\microsoft.extensions.logging.abstractions.10.0.14.nupkg.sha512"
+  ],
+  "logs": []
+}

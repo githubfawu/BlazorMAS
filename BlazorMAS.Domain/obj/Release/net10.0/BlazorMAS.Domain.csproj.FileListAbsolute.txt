@@ -1,0 +1,12 @@
+C:\dev\BlazorMAS\BlazorMAS.Domain\bin\Release\net10.0\BlazorMAS.Domain.deps.json
+C:\dev\BlazorMAS\BlazorMAS.Domain\bin\Release\net10.0\BlazorMAS.Domain.dll
+C:\dev\BlazorMAS\BlazorMAS.Domain\bin\Release\net10.0\BlazorMAS.Domain.pdb
+C:\dev\BlazorMAS\BlazorMAS.Domain\obj\Release\net10.0\BlazorMAS.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\dev\BlazorMAS\BlazorMAS.Domain\obj\Release\net10.0\BlazorMAS.Domain.AssemblyInfoInputs.cache
+C:\dev\BlazorMAS\BlazorMAS.Domain\obj\Release\net10.0\BlazorMAS.Domain.AssemblyInfo.cs
+C:\dev\BlazorMAS\BlazorMAS.Domain\obj\Release\net10.0\BlazorMAS.Domain.csproj.CoreCompileInputs.cache
+C:\dev\BlazorMAS\BlazorMAS.Domain\obj\Release\net10.0\BlazorMAS.Domain.sourcelink.json
+C:\dev\BlazorMAS\BlazorMAS.Domain\obj\Release\net10.0\BlazorMAS.Domain.dll
+C:\dev\BlazorMAS\BlazorMAS.Domain\obj\Release\net10.0\refint\BlazorMAS.Domain.dll
+C:\dev\BlazorMAS\BlazorMAS.Domain\obj\Release\net10.0\BlazorMAS.Domain.pdb
+C:\dev\BlazorMAS\BlazorMAS.Domain\obj\Release\net10.0\ref\BlazorMAS.Domain.dll

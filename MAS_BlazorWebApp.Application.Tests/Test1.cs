@@ -1,0 +1,10 @@
+﻿namespace MAS_BlazorWebApp.Application.Tests;
+
+[TestClass]
+public sealed class Test1
+{
+    [TestMethod]
+    public void TestMethod1()
+    {
+    }
+}

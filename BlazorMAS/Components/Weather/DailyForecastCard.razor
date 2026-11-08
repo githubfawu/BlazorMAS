@@ -1,0 +1,64 @@
+@using System.Globalization
+<div class="card">
+    <div class="card-header">
+        @if (DailyForecast.Date == DateOnly.FromDateTime(DateTime.Now))
+        {
+            <text>Heute</text>
+        }
+        else
+        {
+            <text>@DailyForecast.Date.ToString("dddd, dd.MM.", DeCulture)</text>
+        }
+    </div>
+    <div class="card-body">
+        @if (CurrentConditions != null)
+        {
+            <p class="card-text">Aktuell @CurrentConditions.Temperature.Celsius.ToString("F0", DeCulture) °C</p>
+        }
+        <p class="card-text">Min @DailyForecast.MinTemperature.Celsius.ToString("F0", DeCulture) °C / Max @DailyForecast.MaxTemperature.Celsius.ToString("F0", DeCulture) °C</p>
+        <p class="card-text">Wind bis @DailyForecast.WindPeak.KilometersPerHour.ToString("F0", DeCulture) km/h</p>
+        <p class="card-text">Böen bis @DailyForecast.GustPeak.KilometersPerHour.ToString("F0", DeCulture) km/h</p>
+        
+        @if (DailyForecast.UvIndex != null)
+        {
+            <p class="card-text">
+                <span class="badge bg-secondary">@GetUvIndexBadge(DailyForecast.UvIndex.Value)</span>
+                @if (DailyForecast.SunscreenRecommendation != null)
+                {
+                    <text>@DailyForecast.SunscreenRecommendation.Text</text>
+                }
+            </p>
+        }
+        else
+        {
+            <p class="card-text">UV-Index: keine Angabe</p>
+        }
+        
+        <div class="mt-2">
+            @GetCloudCoverIcon(DailyForecast.CloudCover.Level)
+        </div>
+    </div>
+</div>
+
+@code {
+    private static readonly CultureInfo DeCulture = CultureInfo.GetCultureInfo("de-DE");
+    [Parameter, EditorRequired] public DailyForecast DailyForecast { get; set; } = default!;
+    [Parameter] public CurrentConditions? CurrentConditions { get; set; }
+
+    private string GetCloudCoverIcon(CloudCoverLevel level)
+    {
+        return level switch
+        {
+            CloudCoverLevel.Clear => "<i class=\"bi bi-sun\"></i>",
+            CloudCoverLevel.Fair => "<i class=\"bi bi-cloud-sun\"></i>",
+            CloudCoverLevel.Cloudy => "<i class=\"bi bi-cloud\"></i>",
+            CloudCoverLevel.Overcast => "<i class=\"bi bi-clouds\"></i>",
+            _ => "<i class=\"bi bi-question\"></i>"
+        };
+    }
+
+    private string GetUvIndexBadge(double uvValue)
+    {
+        return $"UV-Index {uvValue:F0}";
+    }
+}

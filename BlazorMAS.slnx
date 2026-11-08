@@ -1,3 +1,10 @@
 <Solution>
+  <Project Path="BlazorMAS.Application/BlazorMAS.Application.csproj" />
+  <Project Path="BlazorMAS.Application.Tests/BlazorMAS.Application.Tests.csproj" />
+  <Project Path="BlazorMAS.Domain.Tests/BlazorMAS.Domain.Tests.csproj" />
+  <Project Path="BlazorMAS.Domain/BlazorMAS.Domain.csproj" />
+  <Project Path="BlazorMAS.Infrastructure.Tests/BlazorMAS.Infrastructure.Tests.csproj" />
+  <Project Path="BlazorMAS.Infrastructure/BlazorMAS.Infrastructure.csproj" />
+  <Project Path="BlazorMAS.Tests/BlazorMAS.Tests.csproj" />
   <Project Path="BlazorMAS/BlazorMAS.csproj" />
 </Solution>

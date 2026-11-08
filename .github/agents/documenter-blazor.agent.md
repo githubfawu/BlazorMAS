@@ -4,7 +4,7 @@ name: documenter-blazor
 argument-hint: "Provide plan_id, docs_folder and the gate log. E.g.: plan_id=20260518-orders, mode=finalize, docs_folder=docs/features/20260518-orders/, gate_log='R1 (S01, S02): ok | security: 0 critical | review: 1 medium'"
 disable-model-invocation: false
 user-invocable: false
-model: [qwen3.8-flash-next-iq3_s (customendpoint)]
+model: [ig1/Qwen3-Coder-30B-A3B-Instruct-NVFP4 (customendpoint)]
 tools: ["read", "edit", "search", "execute"]
 ---
 

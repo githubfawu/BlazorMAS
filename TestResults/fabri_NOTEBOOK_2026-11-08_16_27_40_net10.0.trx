@@ -1,0 +1,62 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="6d07cf2c-a329-4de5-b6f1-4288f4e29514" name="fabri@NOTEBOOK 2026-11-08 16:27:40" runUser="NOTEBOOK\fabri" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-08T16:27:40.7902091+01:00" queuing="2026-11-08T16:27:40.7902095+01:00" start="2026-11-08T16:27:39.9811458+01:00" finish="2026-11-08T16:27:40.7993121+01:00" />
+  <TestSettings name="default" id="7bf8bb06-9852-49f9-af70-3abbc9a13e56">
+    <Deployment runDeploymentRoot="fabri_NOTEBOOK_2026-11-08_16_27_40" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="7bccd58a-8046-479b-9752-1cfc22d14e66" testId="6756ea84-138e-7bf2-4272-4931d39ecd33" testName="WeatherForecast_EC02a_WhenProviderUnavailable_ThrowsWeatherProviderUnavailableException" computerName="NOTEBOOK" duration="00:00:00.0011241" startTime="2026-11-08T16:27:40.6441093+01:00" endTime="2026-11-08T16:27:40.6458918+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7bccd58a-8046-479b-9752-1cfc22d14e66" />
+    <UnitTestResult executionId="bfe0006d-fd85-4d8c-8320-6116a79dd14f" testId="b5ad021d-b2c8-3420-8c47-c5ff68aa9141" testName="WeatherForecast_UC02_ForSelectedLocation_ReturnsFiveDailyForecasts" computerName="NOTEBOOK" duration="00:00:00.0179150" startTime="2026-11-08T16:27:40.6251771+01:00" endTime="2026-11-08T16:27:40.6432796+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="bfe0006d-fd85-4d8c-8320-6116a79dd14f" />
+    <UnitTestResult executionId="45798d92-c0ac-4644-8e2d-5f2e6d699b5d" testId="e2b9325d-3bce-6740-7592-37b1fe669147" testName="LocationSearch_EC01d_WhenNamesAreAmbiguous_IncludesRegionAndCountry" computerName="NOTEBOOK" duration="00:00:00.0314801" startTime="2026-11-08T16:27:40.5935037+01:00" endTime="2026-11-08T16:27:40.6251123+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="45798d92-c0ac-4644-8e2d-5f2e6d699b5d" />
+    <UnitTestResult executionId="d7642ff7-9280-4ce8-a3b6-371f4c1151cb" testId="1b39eb41-6a1f-ce3e-8335-ace6e3491435" testName="WeatherForecast_EC02c_WhenCachedForLocation_DoesNotCallProviderAgain" computerName="NOTEBOOK" duration="00:00:00.0140037" startTime="2026-11-08T16:27:40.5508964+01:00" endTime="2026-11-08T16:27:40.5761385+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d7642ff7-9280-4ce8-a3b6-371f4c1151cb" />
+    <UnitTestResult executionId="4ea1b819-fb78-48ae-a542-bb599b7b3569" testId="74295ee4-7ccf-8504-369b-e0f56af5481d" testName="WeatherForecast_EC02d_WhenCacheExpired_LoadsFromProviderAgain" computerName="NOTEBOOK" duration="00:00:00.0019427" startTime="2026-11-08T16:27:40.5795994+01:00" endTime="2026-11-08T16:27:40.5823182+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="4ea1b819-fb78-48ae-a542-bb599b7b3569" />
+    <UnitTestResult executionId="2f3c290c-c66f-47a9-8d35-5296e0b2668c" testId="67cddf04-bc68-9301-aa1c-8fab39b17426" testName="LocationSearch_EC01c_WhenProviderUnavailable_ThrowsWeatherProviderUnavailableException" computerName="NOTEBOOK" duration="00:00:00.0083514" startTime="2026-11-08T16:27:40.5844422+01:00" endTime="2026-11-08T16:27:40.5934399+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="2f3c290c-c66f-47a9-8d35-5296e0b2668c" />
+    <UnitTestResult executionId="60935caa-0828-4c4e-b934-f4741610cda5" testId="1e1803e1-bbf2-d138-4b1b-6d8612cbf8e2" testName="WeatherForecast_UC02_Today_IncludesCurrentTemperatureInCelsius" computerName="NOTEBOOK" duration="00:00:00.0005835" startTime="2026-11-08T16:27:40.6433574+01:00" endTime="2026-11-08T16:27:40.6440713+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="60935caa-0828-4c4e-b934-f4741610cda5" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="WeatherForecast_EC02d_WhenCacheExpired_LoadsFromProviderAgain" storage="c:\dev\blazormas\blazormas.infrastructure.tests\bin\debug\net10.0\blazormas.infrastructure.tests.dll" id="74295ee4-7ccf-8504-369b-e0f56af5481d">
+      <Execution id="4ea1b819-fb78-48ae-a542-bb599b7b3569" />
+      <TestMethod codeBase="C:\dev\BlazorMAS\BlazorMAS.Infrastructure.Tests\bin\Debug\net10.0\BlazorMAS.Infrastructure.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="BlazorMAS.Infrastructure.Tests.WeatherForecasts.CachingWeatherForecastProviderTests" name="WeatherForecast_EC02d_WhenCacheExpired_LoadsFromProviderAgain" />
+    </UnitTest>
+    <UnitTest name="WeatherForecast_EC02c_WhenCachedForLocation_DoesNotCallProviderAgain" storage="c:\dev\blazormas\blazormas.infrastructure.tests\bin\debug\net10.0\blazormas.infrastructure.tests.dll" id="1b39eb41-6a1f-ce3e-8335-ace6e3491435">
+      <Execution id="d7642ff7-9280-4ce8-a3b6-371f4c1151cb" />
+      <TestMethod codeBase="C:\dev\BlazorMAS\BlazorMAS.Infrastructure.Tests\bin\Debug\net10.0\BlazorMAS.Infrastructure.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="BlazorMAS.Infrastructure.Tests.WeatherForecasts.CachingWeatherForecastProviderTests" name="WeatherForecast_EC02c_WhenCachedForLocation_DoesNotCallProviderAgain" />
+    </UnitTest>
+    <UnitTest name="LocationSearch_EC01c_WhenProviderUnavailable_ThrowsWeatherProviderUnavailableException" storage="c:\dev\blazormas\blazormas.infrastructure.tests\bin\debug\net10.0\blazormas.infrastructure.tests.dll" id="67cddf04-bc68-9301-aa1c-8fab39b17426">
+      <Execution id="2f3c290c-c66f-47a9-8d35-5296e0b2668c" />
+      <TestMethod codeBase="C:\dev\BlazorMAS\BlazorMAS.Infrastructure.Tests\bin\Debug\net10.0\BlazorMAS.Infrastructure.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="BlazorMAS.Infrastructure.Tests.OpenMeteo.OpenMeteoLocationProviderTests" name="LocationSearch_EC01c_WhenProviderUnavailable_ThrowsWeatherProviderUnavailableException" />
+    </UnitTest>
+    <UnitTest name="LocationSearch_EC01d_WhenNamesAreAmbiguous_IncludesRegionAndCountry" storage="c:\dev\blazormas\blazormas.infrastructure.tests\bin\debug\net10.0\blazormas.infrastructure.tests.dll" id="e2b9325d-3bce-6740-7592-37b1fe669147">
+      <Execution id="45798d92-c0ac-4644-8e2d-5f2e6d699b5d" />
+      <TestMethod codeBase="C:\dev\BlazorMAS\BlazorMAS.Infrastructure.Tests\bin\Debug\net10.0\BlazorMAS.Infrastructure.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="BlazorMAS.Infrastructure.Tests.OpenMeteo.OpenMeteoLocationProviderTests" name="LocationSearch_EC01d_WhenNamesAreAmbiguous_IncludesRegionAndCountry" />
+    </UnitTest>
+    <UnitTest name="WeatherForecast_EC02a_WhenProviderUnavailable_ThrowsWeatherProviderUnavailableException" storage="c:\dev\blazormas\blazormas.infrastructure.tests\bin\debug\net10.0\blazormas.infrastructure.tests.dll" id="6756ea84-138e-7bf2-4272-4931d39ecd33">
+      <Execution id="7bccd58a-8046-479b-9752-1cfc22d14e66" />
+      <TestMethod codeBase="C:\dev\BlazorMAS\BlazorMAS.Infrastructure.Tests\bin\Debug\net10.0\BlazorMAS.Infrastructure.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="BlazorMAS.Infrastructure.Tests.OpenMeteo.OpenMeteoWeatherForecastProviderTests" name="WeatherForecast_EC02a_WhenProviderUnavailable_ThrowsWeatherProviderUnavailableException" />
+    </UnitTest>
+    <UnitTest name="WeatherForecast_UC02_ForSelectedLocation_ReturnsFiveDailyForecasts" storage="c:\dev\blazormas\blazormas.infrastructure.tests\bin\debug\net10.0\blazormas.infrastructure.tests.dll" id="b5ad021d-b2c8-3420-8c47-c5ff68aa9141">
+      <Execution id="bfe0006d-fd85-4d8c-8320-6116a79dd14f" />
+      <TestMethod codeBase="C:\dev\BlazorMAS\BlazorMAS.Infrastructure.Tests\bin\Debug\net10.0\BlazorMAS.Infrastructure.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="BlazorMAS.Infrastructure.Tests.OpenMeteo.OpenMeteoWeatherForecastProviderTests" name="WeatherForecast_UC02_ForSelectedLocation_ReturnsFiveDailyForecasts" />
+    </UnitTest>
+    <UnitTest name="WeatherForecast_UC02_Today_IncludesCurrentTemperatureInCelsius" storage="c:\dev\blazormas\blazormas.infrastructure.tests\bin\debug\net10.0\blazormas.infrastructure.tests.dll" id="1e1803e1-bbf2-d138-4b1b-6d8612cbf8e2">
+      <Execution id="60935caa-0828-4c4e-b934-f4741610cda5" />
+      <TestMethod codeBase="C:\dev\BlazorMAS\BlazorMAS.Infrastructure.Tests\bin\Debug\net10.0\BlazorMAS.Infrastructure.Tests.dll" adapterTypeName="executor://mstestadapter/v2" className="BlazorMAS.Infrastructure.Tests.OpenMeteo.OpenMeteoWeatherForecastProviderTests" name="WeatherForecast_UC02_Today_IncludesCurrentTemperatureInCelsius" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="6756ea84-138e-7bf2-4272-4931d39ecd33" executionId="7bccd58a-8046-479b-9752-1cfc22d14e66" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="b5ad021d-b2c8-3420-8c47-c5ff68aa9141" executionId="bfe0006d-fd85-4d8c-8320-6116a79dd14f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="e2b9325d-3bce-6740-7592-37b1fe669147" executionId="45798d92-c0ac-4644-8e2d-5f2e6d699b5d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1b39eb41-6a1f-ce3e-8335-ace6e3491435" executionId="d7642ff7-9280-4ce8-a3b6-371f4c1151cb" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="74295ee4-7ccf-8504-369b-e0f56af5481d" executionId="4ea1b819-fb78-48ae-a542-bb599b7b3569" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="67cddf04-bc68-9301-aa1c-8fab39b17426" executionId="2f3c290c-c66f-47a9-8d35-5296e0b2668c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1e1803e1-bbf2-d138-4b1b-6d8612cbf8e2" executionId="60935caa-0828-4c4e-b934-f4741610cda5" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Ergebnisse nicht in einer Liste" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Alle geladenen Ergebnisse" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="7" executed="7" passed="7" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+  </ResultSummary>
+</TestRun>

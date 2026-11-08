@@ -1,0 +1,118 @@
+@implements IDisposable
+@inject ILocationSearchService LocationSearchService
+@inject ILogger<LocationSearch> Logger
+
+<div class="mb-3">
+    <input @oninput="OnInputChanged"
+           class="form-control"
+           placeholder="Ort oder Postleitzahl"
+           aria-label="Suche nach Ort oder Postleitzahl"
+           maxlength="@LocationQuery.MAX_LENGTH" />
+    @if (_isLoading)
+    {
+        <div class="spinner-border spinner-border-sm" role="status">
+            <span class="visually-hidden">Laden...</span>
+        </div>
+    }
+    @if (_hasError)
+    {
+        <div class="alert alert-danger mt-2" role="alert">
+            Die Ortssuche ist derzeit nicht verfügbar. Bitte versuchen Sie es später erneut.
+        </div>
+    }
+    @if (_locations != null && _locations.Count > 0)
+    {
+        <ul class="list-group mt-2">
+            @foreach (var location in _locations)
+            {
+                <li class="list-group-item list-group-item-action"
+                    @onclick="() => OnLocationSelected.InvokeAsync(location)">
+                    @location.Name
+                    @if (!string.IsNullOrEmpty(location.Region))
+                    {
+                        <text>, @location.Region</text>
+                    }
+                    @if (!string.IsNullOrEmpty(location.Country))
+                    {
+                        <text>, @location.Country</text>
+                    }
+                </li>
+            }
+        </ul>
+    }
+    @if (_locations != null && _locations.Count == 0)
+    {
+        <div class="alert alert-info mt-2" role="alert">
+            Kein Ort gefunden
+        </div>
+    }
+</div>
+
+@code {
+    public const int DEBOUNCE_MILLISECONDS = 300;
+    private CancellationTokenSource? _searchCts;
+    private IReadOnlyList<Location>? _locations;
+    private bool _isLoading;
+    private bool _hasError;
+
+    [Parameter]
+    public EventCallback<Location> OnLocationSelected { get; set; }
+
+    private async Task OnInputChanged(ChangeEventArgs e)
+    {
+        var text = e.Value?.ToString() ?? string.Empty;
+        
+        _searchCts?.Cancel();
+        _searchCts?.Dispose();
+        _searchCts = new CancellationTokenSource();
+        var token = _searchCts.Token;
+
+        try
+        {
+            await Task.Delay(DEBOUNCE_MILLISECONDS, token);
+            
+            if (text.Length >= 2)
+            {
+                _isLoading = true;
+                _hasError = false;
+                StateHasChanged();
+
+                _locations = await LocationSearchService.SearchLocationAsync(text, token);
+                _isLoading = false;
+                StateHasChanged();
+            }
+            else
+            {
+                _locations = null;
+                _isLoading = false;
+                StateHasChanged();
+            }
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        {
+            // Cancelled, do nothing
+        }
+        catch (WeatherProviderUnavailableException ex)
+        {
+            _locations = null;
+            _hasError = true;
+            _isLoading = false;
+            Logger.LogWarning(ex, "Location search provider unavailable");
+            StateHasChanged();
+        }
+        catch (Exception ex)
+        {
+            _locations = null;
+            _hasError = false;
+            _isLoading = false;
+            Logger.LogError(ex, "Unexpected error during location search");
+            StateHasChanged();
+        }
+    }
+
+    public void Dispose()
+    {
+        _searchCts?.Cancel();
+        _searchCts?.Dispose();
+    }
+}
