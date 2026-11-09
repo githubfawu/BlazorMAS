@@ -1,0 +1,68 @@
+@using BlazorMAS.Domain.WeatherForecasts
+@using System.Globalization
+
+<div class="card">
+    <div class="card-header">
+        @if (DailyForecast.Date.DayNumber == 0)
+        {
+            <h5 class="card-title">Heute</h5>
+        }
+        else
+        {
+            <h5 class="card-title">@DailyForecast.Date.ToString("dddd, dd.MM.", CultureInfo.GetCultureInfo("de-DE"))</h5>
+        }
+    </div>
+    <div class="card-body">
+        @if (CurrentConditions != null)
+        {
+            <p class="card-text">Aktuell @CurrentConditions.Temperature.Celsius °C</p>
+        }
+        <p class="card-text">Min @DailyForecast.MinTemperature.Celsius °C / Max @DailyForecast.MaxTemperature.Celsius °C</p>
+        
+        <div class="cloud-cover">
+            @switch (DailyForecast.CloudCover.Level)
+            {
+                case CloudCoverLevel.Clear:
+                    <i class="bi bi-sun"></i>
+                    <span>Klar</span>
+                    break;
+                case CloudCoverLevel.Fair:
+                    <i class="bi bi-cloud-sun"></i>
+                    <span>Heiter</span>
+                    break;
+                case CloudCoverLevel.Cloudy:
+                    <i class="bi bi-cloud"></i>
+                    <span>Bewölkt</span>
+                    break;
+                case CloudCoverLevel.Overcast:
+                    <i class="bi bi-clouds"></i>
+                    <span>Bedeckt</span>
+                    break;
+            }
+        </div>
+        
+        <p class="card-text">Wind bis @DailyForecast.WindPeak.KilometersPerHour km/h</p>
+        <p class="card-text">Böen bis @DailyForecast.GustPeak.KilometersPerHour km/h</p>
+        
+        @if (DailyForecast.UvIndex != null)
+        {
+            <p class="card-text">UV-Index @DailyForecast.UvIndex.Value</p>
+            @if (DailyForecast.SunscreenRecommendation != null)
+            {
+                <p class="card-text">@DailyForecast.SunscreenRecommendation.Text</p>
+            }
+        }
+        else
+        {
+            <p class="card-text">UV-Index: keine Angabe</p>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired]
+    public DailyForecast DailyForecast { get; set; } = default!;
+    
+    [Parameter]
+    public CurrentConditions? CurrentConditions { get; set; }
+}

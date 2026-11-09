@@ -11,6 +11,43 @@
         "buildMultiTargeting": {
           "buildMultiTargeting/Microsoft.AspNetCore.App.Internal.Assets.targets": {}
         }
+      },
+      "BlazorMAS.Application/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "BlazorMAS.Domain": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/BlazorMAS.Application.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/BlazorMAS.Application.dll": {}
+        }
+      },
+      "BlazorMAS.Domain/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "compile": {
+          "bin/placeholder/BlazorMAS.Domain.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/BlazorMAS.Domain.dll": {}
+        }
+      },
+      "BlazorMAS.Infrastructure/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "BlazorMAS.Application": "1.0.0",
+          "BlazorMAS.Domain": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/BlazorMAS.Infrastructure.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/BlazorMAS.Infrastructure.dll": {}
+        }
       }
     }
   },
@@ -37,10 +74,27 @@
         "microsoft.aspnetcore.app.internal.assets.10.0.12.nupkg.sha512",
         "microsoft.aspnetcore.app.internal.assets.nuspec"
       ]
+    },
+    "BlazorMAS.Application/1.0.0": {
+      "type": "project",
+      "path": "../BlazorMAS.Application/BlazorMAS.Application.csproj",
+      "msbuildProject": "../BlazorMAS.Application/BlazorMAS.Application.csproj"
+    },
+    "BlazorMAS.Domain/1.0.0": {
+      "type": "project",
+      "path": "../BlazorMAS.Domain/BlazorMAS.Domain.csproj",
+      "msbuildProject": "../BlazorMAS.Domain/BlazorMAS.Domain.csproj"
+    },
+    "BlazorMAS.Infrastructure/1.0.0": {
+      "type": "project",
+      "path": "../BlazorMAS.Infrastructure/BlazorMAS.Infrastructure.csproj",
+      "msbuildProject": "../BlazorMAS.Infrastructure/BlazorMAS.Infrastructure.csproj"
     }
   },
   "projectFileDependencyGroups": {
     "net10.0": [
+      "BlazorMAS.Application >= 1.0.0",
+      "BlazorMAS.Infrastructure >= 1.0.0",
       "Microsoft.AspNetCore.App.Internal.Assets >= 10.0.12"
     ]
   },
@@ -76,7 +130,14 @@
         "net10.0": {
           "framework": "net10.0",
           "targetAlias": "net10.0",
-          "projectReferences": {}
+          "projectReferences": {
+            "C:\\dev\\BlazorMAS\\BlazorMAS.Application\\BlazorMAS.Application.csproj": {
+              "projectPath": "C:\\dev\\BlazorMAS\\BlazorMAS.Application\\BlazorMAS.Application.csproj"
+            },
+            "C:\\dev\\BlazorMAS\\BlazorMAS.Infrastructure\\BlazorMAS.Infrastructure.csproj": {
+              "projectPath": "C:\\dev\\BlazorMAS\\BlazorMAS.Infrastructure\\BlazorMAS.Infrastructure.csproj"
+            }
+          }
         }
       },
       "warningProperties": {

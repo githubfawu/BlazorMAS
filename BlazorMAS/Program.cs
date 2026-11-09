@@ -1,4 +1,6 @@
+using BlazorMAS.Application;
 using BlazorMAS.Components;
+using BlazorMAS.Infrastructure;
 
 namespace BlazorMAS
 {
@@ -11,6 +13,9 @@ namespace BlazorMAS
             // Add services to the container.
             builder.Services.AddRazorComponents()
                 .AddInteractiveServerComponents();
+            
+            builder.Services.AddApplication();
+            builder.Services.AddInfrastructure();
 
             var app = builder.Build();
 

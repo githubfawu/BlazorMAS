@@ -1,0 +1,103 @@
+@implements IDisposable
+@using BlazorMAS.Domain.Exceptions
+@inject ILocationSearchService LocationSearchService
+@inject ILogger<LocationSearch> Logger
+
+<div class="location-search">
+    <input type="text" 
+           class="form-control" 
+           placeholder="Ort oder Postleitzahl" 
+           autocomplete="off" 
+           maxlength="100" 
+           @bind="searchText" 
+           @bind:event="oninput" 
+           @bind:after="HandleSearchInput" />
+    @if (errorMessage is not null)
+    {
+        <div class="alert alert-danger">@errorMessage</div>
+    }
+    
+    @if (locations is not null && locations.Any())
+    {
+        <div class="list-group">
+            @foreach (var location in locations)
+            {
+                <button type="button" 
+                        class="list-group-item list-group-item-action"
+                        @onclick="() => OnLocationSelected.InvokeAsync(location)">
+                    @location.Name
+                    @if (!string.IsNullOrWhiteSpace(location.Region))
+                    {
+                        <br />@location.Region
+                    }
+                    @if (!string.IsNullOrWhiteSpace(location.Country))
+                    {
+                        <br />@location.Country
+                    }
+                </button>
+            }
+        </div>
+    }
+    else if (searchText.Length >= 2 && locations is not null && !locations.Any())
+    {
+        <div class="alert alert-info">Kein Ort gefunden</div>
+    }
+</div>
+
+@code {
+    public const int DEBOUNCE_MILLISECONDS = 300;
+    
+    [Parameter] public EventCallback<Location> OnLocationSelected { get; set; }
+    
+    private string searchText = string.Empty;
+    private IReadOnlyList<Location>? locations;
+    private string? errorMessage;
+    private CancellationTokenSource? _searchCts;
+    
+    private async Task HandleSearchInput()
+    {
+        _searchCts?.Cancel();
+        _searchCts?.Dispose();
+        _searchCts = new CancellationTokenSource();
+        
+        var token = _searchCts.Token;
+        try
+        {
+            await Task.Delay(DEBOUNCE_MILLISECONDS, token);
+            
+            if (string.IsNullOrWhiteSpace(searchText) || searchText.Length < 2)
+            {
+                locations = null;
+                errorMessage = null;
+                return;
+            }
+            
+            locations = await LocationSearchService.SearchLocationAsync(searchText, token);
+            errorMessage = null;
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        {
+            return;
+        }
+        catch (WeatherProviderUnavailableException ex)
+        {
+            Logger.LogWarning("Weather provider unavailable: {Message}", ex.Message);
+            errorMessage = "Die Ortssuche ist derzeit nicht verfügbar. Bitte versuchen Sie es später erneut.";
+        }
+        catch (Exception ex)
+        {
+            Logger.LogError(ex, "Unexpected error during location search");
+            errorMessage = "Ein unerwarteter Fehler ist aufgetreten. Bitte versuchen Sie es später erneut.";
+        }
+        finally
+        {
+            await InvokeAsync(StateHasChanged);
+        }
+    }
+    
+    public void Dispose()
+    {
+        _searchCts?.Cancel();
+        _searchCts?.Dispose();
+    }
+}

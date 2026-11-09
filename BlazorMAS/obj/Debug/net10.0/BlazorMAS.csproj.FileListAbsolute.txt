@@ -83,3 +83,13 @@ C:\dev\BlazorMAS\BlazorMAS\obj\Debug\net10.0\refint\BlazorMAS.dll
 C:\dev\BlazorMAS\BlazorMAS\obj\Debug\net10.0\BlazorMAS.pdb
 C:\dev\BlazorMAS\BlazorMAS\obj\Debug\net10.0\BlazorMAS.genruntimeconfig.cache
 C:\dev\BlazorMAS\BlazorMAS\obj\Debug\net10.0\ref\BlazorMAS.dll
+C:\dev\BlazorMAS\BlazorMAS\obj\Debug\net10.0\BlazorMAS.csproj.AssemblyReference.cache
+C:\dev\BlazorMAS\BlazorMAS\obj\Debug\net10.0\BlazorMAS.sourcelink.json
+C:\dev\BlazorMAS\BlazorMAS\bin\Debug\net10.0\BlazorMAS.Application.dll
+C:\dev\BlazorMAS\BlazorMAS\bin\Debug\net10.0\BlazorMAS.Domain.dll
+C:\dev\BlazorMAS\BlazorMAS\bin\Debug\net10.0\BlazorMAS.Infrastructure.dll
+C:\dev\BlazorMAS\BlazorMAS\bin\Debug\net10.0\BlazorMAS.Application.pdb
+C:\dev\BlazorMAS\BlazorMAS\bin\Debug\net10.0\BlazorMAS.Infrastructure.pdb
+C:\dev\BlazorMAS\BlazorMAS\bin\Debug\net10.0\BlazorMAS.Domain.pdb
+C:\dev\BlazorMAS\BlazorMAS\obj\Debug\net10.0\BlazorMAS.csproj.Up2Date
+C:\dev\BlazorMAS\BlazorMAS\obj\Debug\net10.0\compressed\5pm9vjpojs-{0}-26f9b7qkas-26f9b7qkas.gz

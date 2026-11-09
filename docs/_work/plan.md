@@ -28,16 +28,16 @@ Namespaces follow folders: `*.Locations`, `*.WeatherForecasts`, `BlazorMAS.Domai
 
 ## Slices
 
-- [ ] S00-setup
-- [ ] S01-search-location
-- [ ] S02-search-location-ui
-- [ ] S03-sunscreen-recommendation
-- [ ] S04-forecast-values
-- [ ] S05-forecast-aggregate
-- [ ] S06-forecast-provider
-- [ ] S07-forecast-cache
-- [ ] S08-view-forecast-ui
-- [ ] S09-change-location
+- [x] S00-setup
+- [x] S01-search-location
+- [x] S02-search-location-ui
+- [x] S03-sunscreen-recommendation
+- [x] S04-forecast-values
+- [x] S05-forecast-aggregate
+- [x] S06-forecast-provider
+- [x] S07-forecast-cache
+- [x] S08-view-forecast-ui
+- [x] S09-change-location
 
 ### S00-setup: Layer projects and composition root (Wave 1)
 Derived from: — (setup) | Dependencies: none | Review batch: R1

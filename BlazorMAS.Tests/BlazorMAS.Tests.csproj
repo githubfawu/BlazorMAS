@@ -1,0 +1,19 @@
+﻿<Project Sdk="MSTest.Sdk/4.0.2">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <MSTestParallelize>False</MSTestParallelize>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.0" />
+    <PackageReference Include="bunit" Version="2.0.66" />
+    <PackageReference Include="AngleSharp" Version="1.10.1" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\BlazorMAS\BlazorMAS.csproj" />
+    <ProjectReference Include="..\BlazorMAS.Application\BlazorMAS.Application.csproj" />
+    <ProjectReference Include="..\BlazorMAS.Domain\BlazorMAS.Domain.csproj" />
+  </ItemGroup>
+</Project>

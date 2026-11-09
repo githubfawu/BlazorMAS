@@ -1,0 +1,11 @@
+CSC : warning MSTEST0001: Parallelisierung von Tests explizit aktivieren oder deaktivieren (https://learn.microsoft.com/dotnet/core/testing/mstest-analyzers/mstest0001) [C:\dev\BlazorMAS\BlazorMAS.Application.Tests\BlazorMAS.Application.Tests.csproj]
+CSC : warning MSTEST0001: Parallelisierung von Tests explizit aktivieren oder deaktivieren (https://learn.microsoft.com/dotnet/core/testing/mstest-analyzers/mstest0001) [C:\dev\BlazorMAS\BlazorMAS.Infrastructure.Tests\BlazorMAS.Infrastructure.Tests.csproj]
+
+Der Buildvorgang wurde erfolgreich ausgef├╝hrt.
+
+CSC : warning MSTEST0001: Parallelisierung von Tests explizit aktivieren oder deaktivieren (https://learn.microsoft.com/dotnet/core/testing/mstest-analyzers/mstest0001) [C:\dev\BlazorMAS\BlazorMAS.Application.Tests\BlazorMAS.Application.Tests.csproj]
+CSC : warning MSTEST0001: Parallelisierung von Tests explizit aktivieren oder deaktivieren (https://learn.microsoft.com/dotnet/core/testing/mstest-analyzers/mstest0001) [C:\dev\BlazorMAS\BlazorMAS.Infrastructure.Tests\BlazorMAS.Infrastructure.Tests.csproj]
+    2 Warnung(en)
+    0 Fehler
+
+Verstrichene Zeit 00:00:05.33
