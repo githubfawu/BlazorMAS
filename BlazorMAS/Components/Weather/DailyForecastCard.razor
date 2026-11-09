@@ -1,0 +1,64 @@
+@using System.ComponentModel
+@using System.Globalization
+
+@* UC-02: card for one calendar day (today + next 4 days). *@
+<div class="card h-100">
+    <div class="card-header d-flex align-items-center">
+        <i class="bi @CloudCoverInfo.Icon" aria-hidden="true"></i>
+        <span class="ms-2">@CloudCoverInfo.Label</span>
+    </div>
+    <div class="card-body">
+        <h2 class="h5">@Header</h2>
+        <ul class="list-unstyled mb-0">
+            @if (CurrentConditions is not null)
+            {
+                <li>Aktuell @FormatNumber(CurrentConditions.Temperature.Celsius) °C</li>
+            }
+            <li>Min @FormatNumber(DailyForecast.MinTemperature.Celsius) °C / Max @FormatNumber(DailyForecast.MaxTemperature.Celsius) °C</li>
+            <li>Wind bis @FormatNumber(DailyForecast.WindPeak.KilometersPerHour) km/h</li>
+            <li>Böen bis @FormatNumber(DailyForecast.GustPeak.KilometersPerHour) km/h</li>
+            @if (DailyForecast.UvIndex is not null)
+            {
+                <li>UV-Index @FormatNumber(DailyForecast.UvIndex.Value)</li>
+                @if (DailyForecast.SunscreenRecommendation is not null)
+                {
+                    <li>@DailyForecast.SunscreenRecommendation.Text</li>
+                }
+            }
+            else
+            {
+                <li>UV-Index: keine Angabe</li>
+            }
+        </ul>
+    </div>
+</div>
+
+@code {
+    private static readonly CultureInfo German = CultureInfo.GetCultureInfo("de-DE");
+
+    /// <summary>The forecast for one calendar day (UC-02).</summary>
+    [Parameter, EditorRequired] public DailyForecast DailyForecast { get; set; } = default!;
+
+    /// <summary>The current conditions; set only for today (UC-02).</summary>
+    [Parameter] public CurrentConditions? CurrentConditions { get; set; }
+
+    /// <summary>True when this card is today, i.e. the card that carries the current conditions (decision 3).</summary>
+    private bool IsToday => CurrentConditions is not null;
+
+    /// <summary>Card header: "Heute" for today, otherwise German weekday and date (decision 3).</summary>
+    private string Header => IsToday
+        ? "Heute"
+        : DailyForecast.Date.ToString("dddd, dd.MM.", German);
+
+    /// <summary>Bootstrap icon and German label of the cloud cover level (decision 5).</summary>
+    private (string Icon, string Label) CloudCoverInfo => DailyForecast.CloudCover.Level switch
+    {
+        CloudCoverLevel.Clear => ("bi-sun", "Klar"),
+        CloudCoverLevel.Fair => ("bi-cloud-sun", "Heiter"),
+        CloudCoverLevel.Cloudy => ("bi-cloud", "Bewölkt"),
+        _ => ("bi-clouds", "Bedeckt")
+    };
+
+    /// <summary>Formats a value with the de-DE culture and 0 decimals (decision 4).</summary>
+    private static string FormatNumber(double value) => value.ToString("0", German);
+}

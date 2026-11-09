@@ -1,0 +1,123 @@
+@implements IDisposable
+@inject ILocationSearchService LocationSearchService
+@inject ILogger<LocationSearch> Logger
+
+<div class="location-search">
+    <input type="search"
+           class="form-control"
+           placeholder="Ort oder Postleitzahl"
+           aria-label="Ort oder Postleitzahl"
+           @oninput="OnSearchInputAsync" />
+
+    @if (_busy)
+    {
+        <span class="spinner-border spinner-border-sm" role="status" aria-label="Suche läuft">
+            <span class="visually-hidden">Suche läuft...</span>
+        </span>
+    }
+
+    @if (_error is not null)
+    {
+        <div class="alert alert-danger" role="alert">@_error</div>
+    }
+
+    @if (_locations.Count > 0)
+    {
+        <ul class="list-group">
+            @foreach (var location in _locations)
+            {
+                <li class="list-group-item">
+                    <button type="button" class="btn btn-link p-0" @onclick="() => SelectLocationAsync(location)">
+                        @FormatLocation(location)
+                    </button>
+                </li>
+            }
+        </ul>
+    }
+    else if (_searchExecuted)
+    {
+        <p class="text-muted">Kein Ort gefunden</p>
+    }
+</div>
+
+@code {
+    /// <summary>Debounce delay in milliseconds before a search is executed (decision 4).</summary>
+    public const int DEBOUNCE_MILLISECONDS = 300;
+
+    /// <summary>Raised when the user selects a location from the result list (UC-01).</summary>
+    [Parameter] public EventCallback<Location> OnLocationSelected { get; set; }
+
+    private CancellationTokenSource? _searchCts;
+    private IReadOnlyList<Location> _locations = [];
+    private bool _busy;
+    private bool _searchExecuted;
+    private string? _error;
+
+    /// <summary>
+    /// Handles the search input (UC-01): debounces the text, searches via
+    /// <see cref="ILocationSearchService"/> and shows the result list (EC-01d),
+    /// the empty hint (EC-01b) or the provider error (EC-01c).
+    /// </summary>
+    private async Task OnSearchInputAsync(ChangeEventArgs e)
+    {
+        var text = e.Value?.ToString() ?? string.Empty;
+        _error = null;
+        _searchExecuted = false;
+        _locations = [];
+        _busy = true;
+
+        _searchCts?.Cancel();
+        _searchCts?.Dispose();
+        _searchCts = new CancellationTokenSource();
+        var token = _searchCts.Token;
+        try
+        {
+            await Task.Delay(DEBOUNCE_MILLISECONDS, token);
+            _locations = await LocationSearchService.SearchLocationAsync(text, token);
+            _searchExecuted = LocationQuery.Create(text) is not null;
+            _busy = false;
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested) { return; }
+        catch (WeatherProviderUnavailableException ex)
+        {
+            // EC-01c: recoverable provider failure — log a warning without the search text (decision 6).
+            Logger.LogWarning(ex, "Location search unavailable.");
+            _error = "Die Ortssuche ist derzeit nicht verfügbar. Bitte versuchen Sie es später erneut.";
+            _busy = false;
+        }
+    }
+
+    /// <summary>
+    /// Selects a location (EC-01d): cancels a pending search, clears the result list and
+    /// raises <see cref="OnLocationSelected"/>.
+    /// </summary>
+    private async Task SelectLocationAsync(Location location)
+    {
+        if (_searchCts is not null)
+        {
+            _searchCts.Cancel();
+            _searchCts.Dispose();
+            _searchCts = null;
+        }
+
+        _locations = [];
+        _searchExecuted = false;
+        _error = null;
+        _busy = false;
+        await OnLocationSelected.InvokeAsync(location);
+    }
+
+    /// <summary>Formats a result entry as "Name, Region, Country"; Region is omitted when empty (EC-01d).</summary>
+    private static string FormatLocation(Location location) =>
+        location.Region is { Length: > 0 }
+            ? $"{location.Name}, {location.Region}, {location.Country}"
+            : $"{location.Name}, {location.Country}";
+
+    /// <inheritdoc />
+    public void Dispose()
+    {
+        _searchCts?.Cancel();
+        _searchCts?.Dispose();
+        _searchCts = null;
+    }
+}
