@@ -7,4 +7,9 @@
     <BlazorDisableThrowNavigationException>true</BlazorDisableThrowNavigationException>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\BlazorMAS.Application\BlazorMAS.Application.csproj" />
+    <ProjectReference Include="..\BlazorMAS.Infrastructure\BlazorMAS.Infrastructure.csproj" />
+  </ItemGroup>
+
 </Project>

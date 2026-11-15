@@ -1,0 +1,60 @@
+@using System.Globalization
+
+<div class="card h-100">
+    <div class="card-header">
+        <h2 class="h6 mb-0">@Header</h2>
+    </div>
+    <div class="card-body">
+        <div class="d-flex align-items-center mb-2">
+            <i class="bi @CloudCoverDisplay.Icon fs-3 me-2" aria-hidden="true"></i>
+            <span>@CloudCoverDisplay.Label</span>
+        </div>
+
+        @if (CurrentConditions is not null)
+        {
+            <p class="mb-1">Aktuell @FormatValue(CurrentConditions.Temperature.Celsius) °C</p>
+        }
+
+        <p class="mb-1">Min @FormatValue(DailyForecast.MinTemperature.Celsius) °C / Max @FormatValue(DailyForecast.MaxTemperature.Celsius) °C</p>
+        <p class="mb-1">Wind bis @FormatValue(DailyForecast.WindPeak.KilometersPerHour) km/h</p>
+        <p class="mb-1">Böen bis @FormatValue(DailyForecast.GustPeak.KilometersPerHour) km/h</p>
+
+        @if (DailyForecast.UvIndex is not null)
+        {
+            <p class="mb-1">UV-Index @FormatUvIndex(DailyForecast.UvIndex.Value)</p>
+            @if (DailyForecast.SunscreenRecommendation is not null)
+            {
+                <p class="mb-0">@DailyForecast.SunscreenRecommendation.Text</p>
+            }
+        }
+        else
+        {
+            <p class="mb-0">UV-Index: keine Angabe</p>
+        }
+    </div>
+</div>
+
+@code {
+    private static readonly CultureInfo German = CultureInfo.GetCultureInfo("de-DE");
+
+    [Parameter, EditorRequired] public DailyForecast DailyForecast { get; set; } = default!;
+    [Parameter] public CurrentConditions? CurrentConditions { get; set; }
+
+    // The page passes CurrentConditions only for the first card (today).
+    private string Header => CurrentConditions is not null
+        ? "Heute"
+        : DailyForecast.Date.ToString("dddd, dd.MM.", German);
+
+    private (string Icon, string Label) CloudCoverDisplay => DailyForecast.CloudCover.Level switch
+    {
+        CloudCoverLevel.Clear => ("bi-sun", "Klar"),
+        CloudCoverLevel.Fair => ("bi-cloud-sun", "Heiter"),
+        CloudCoverLevel.Cloudy => ("bi-cloud", "Bewölkt"),
+        CloudCoverLevel.Overcast => ("bi-clouds", "Bedeckt"),
+        _ => throw new ArgumentOutOfRangeException(nameof(DailyForecast), DailyForecast.CloudCover.Level, "Unexpected cloud cover level.")
+    };
+
+    private static string FormatValue(double value) => value.ToString("0", German);
+
+    private static string FormatUvIndex(double value) => value.ToString(German);
+}

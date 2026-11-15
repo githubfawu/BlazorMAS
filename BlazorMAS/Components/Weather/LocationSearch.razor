@@ -1,0 +1,136 @@
+@implements IDisposable
+@inject ILocationSearchService LocationSearchService
+@inject ILogger<LocationSearch> Logger
+
+<div class="location-search">
+    <input class="form-control"
+           placeholder="Ort oder Postleitzahl"
+           @oninput="OnSearchInputAsync" />
+
+    @if (_busy)
+    {
+        <p class="text-muted mt-2" role="status">Suche…</p>
+    }
+
+    @if (_error is not null)
+    {
+        <div class="alert alert-danger mt-2" role="alert">@_error</div>
+    }
+
+    @if (_locations.Count > 0)
+    {
+        <ul class="list-group mt-2">
+            @foreach (var location in _locations)
+            {
+                <li class="list-group-item">
+                    <button type="button" class="btn btn-link p-0" @onclick="() => SelectLocationAsync(location)">
+                        @FormatLocation(location)
+                    </button>
+                </li>
+            }
+        </ul>
+    }
+    else if (_showNoResults)
+    {
+        <p class="text-muted mt-2">Kein Ort gefunden</p>
+    }
+</div>
+
+@code {
+    public const int DEBOUNCE_MILLISECONDS = 300;
+
+    [Parameter] public EventCallback<Location> OnLocationSelected { get; set; }
+
+    private CancellationTokenSource? _searchCts;
+    private string _searchText = string.Empty;
+    private IReadOnlyList<Location> _locations = [];
+    private string? _error;
+    private bool _showNoResults;
+    private bool _busy;
+
+    private async Task OnSearchInputAsync(ChangeEventArgs e)
+    {
+        _searchText = e.Value?.ToString() ?? string.Empty;
+        _error = null;
+        _showNoResults = false;
+        _locations = [];
+
+        _searchCts?.Cancel();
+        _searchCts?.Dispose();
+        _searchCts = new CancellationTokenSource();
+        var cts = _searchCts;
+        var token = cts.Token;
+        _busy = true;
+        try
+        {
+            await Task.Delay(DEBOUNCE_MILLISECONDS, token);
+            var results = await LocationSearchService.SearchLocationAsync(_searchText, token);
+            if (!IsCurrent(cts))
+            {
+                return; // stale response: a newer search superseded this one
+            }
+
+            ApplyResults(results);
+        }
+        catch (OperationCanceledException) when (token.IsCancellationRequested)
+        {
+            // Superseded by a newer search or the component was disposed.
+        }
+        catch (BlazorMAS.Domain.Exceptions.WeatherProviderUnavailableException ex)
+        {
+            if (!IsCurrent(cts))
+            {
+                return; // stale response
+            }
+
+            ApplyUnavailable(ex);
+        }
+        finally
+        {
+            if (IsCurrent(cts))
+            {
+                _busy = false;
+            }
+        }
+    }
+
+    private void ApplyResults(IReadOnlyList<Location> results)
+    {
+        _locations = results;
+        var trimmed = _searchText.Trim();
+        _showNoResults = trimmed.Length >= LocationQuery.MIN_LENGTH && results.Count == 0;
+    }
+
+    private void ApplyUnavailable(Exception ex)
+    {
+        Logger.LogWarning(ex, "Location search is unavailable.");
+        _error = "Die Ortssuche ist derzeit nicht verfügbar. Bitte versuchen Sie es später erneut.";
+    }
+
+    private bool IsCurrent(CancellationTokenSource cts) => ReferenceEquals(_searchCts, cts);
+
+    private async Task SelectLocationAsync(Location location)
+    {
+        _locations = [];
+        await OnLocationSelected.InvokeAsync(location);
+    }
+
+    private static string FormatLocation(Location location)
+    {
+        var parts = new List<string> { location.Name };
+        if (!string.IsNullOrWhiteSpace(location.Region))
+        {
+            parts.Add(location.Region);
+        }
+
+        parts.Add(location.Country);
+        return string.Join(", ", parts);
+    }
+
+    public void Dispose()
+    {
+        _searchCts?.Cancel();
+        _searchCts?.Dispose();
+        _searchCts = null;
+    }
+}
