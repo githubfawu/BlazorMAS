@@ -4,7 +4,7 @@ name: implementer-blazor
 argument-hint: "Provide plan_id, slice_id and exactly one layer (domain | application | infrastructure | ui). Optional mode=fix with the review issues for this layer. E.g.: plan_id=20260518-orders, slice_id=S01-place-order, layer=domain"
 disable-model-invocation: false
 user-invocable: false
-model: [qwen3.8-flash-next-iq3_s (customendpoint)]
+model: [qwen3.8-27b-q4_k_m (customendpoint)]
 tools: ["read", "edit", "search", "execute", "todo"]
 ---
 

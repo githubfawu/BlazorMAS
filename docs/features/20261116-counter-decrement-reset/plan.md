@@ -1,3 +1,16 @@
+---
+type: plan
+plan_id: 20261116-counter-decrement-reset
+feature: Counter Decrement & Reset
+status: complete
+created: 2026-11-16
+updated: 2026-11-16
+tags: [feature, blazor, counter]
+related: [README.md, architecture.md, decisions.md, requirements.md]
+archived: true
+archived_date: 2026-11-16
+---
+
 # Implementation Plan — 20261116-counter-decrement-reset
 date: 2026-11-16
 requirements: docs/_work/requirements.md
@@ -13,7 +26,7 @@ requirements: docs/_work/requirements.md
 
 ## Slices
 
-### - [ ] S00-setup — Test project BlazorMAS.Tests (Wave 1)
+### - [x] S00-setup — Test project BlazorMAS.Tests (Wave 1)
 Derived from: Technical Constraints → Tests
 Dependencies: none
 Size: 3 files (Tests 3), 0 tests
@@ -26,7 +39,7 @@ Review batch: R1
 | UI | — | — | — |
 | Tests | MSTest + bUnit project, solution entry | `BlazorMAS.Tests/BlazorMAS.Tests.csproj` (new), `BlazorMAS.Tests/MSTestSettings.cs` (new, template), `BlazorMAS.slnx` (change) | Requirements |
 
-### - [ ] S01-increment-count — UC-01 Increment (Wave 2)
+### - [x] S01-increment-count — UC-01 Increment (Wave 2)
 Derived from: UC-01, EC-01a, EC-01b
 Dependencies: S00-setup
 Size: 2 files (UI 1, Tests 1), 3 tests
@@ -39,7 +52,7 @@ Review batch: R1
 | UI | Counter: public `[Parameter] InitialCount` test hook (negative → clamped to 0), `OnInitialized`, `disabled` on "Click me", guard in `IncrementCount` | `BlazorMAS/Components/Pages/Counter.razor` (change) | Glossary: Counter, Count, Increment, InitialCount |
 | Tests | `Counter_UC01_Increment_FromZero_ShowsOne`, `Counter_EC01a_WhenCountIsMaxValue_IncrementButtonIsDisabled`, `Counter_EC01b_WhenInitialCountIsNegative_CountStartsAtZero` | `BlazorMAS.Tests/Components/Pages/CounterIncrementTests.cs` (new) | UC/EC IDs |
 
-### - [ ] S02-decrement-count — UC-02 Decrement (Wave 3)
+### - [x] S02-decrement-count — UC-02 Decrement (Wave 3)
 Derived from: UC-02, EC-02a, EC-02b
 Dependencies: S01-increment-count (same file `Counter.razor`; tests use Increment)
 Size: 2 files (UI 1, Tests 1), 3 tests
@@ -52,7 +65,7 @@ Review batch: R2
 | UI | "Decrement" button (`btn btn-secondary`, after "Click me"), `DecrementCount` | `BlazorMAS/Components/Pages/Counter.razor` (change) | Glossary: Decrement |
 | Tests | `Counter_UC02_Decrement_FromTwo_ShowsOne`, `Counter_EC02a_WhenCountIsZero_DecrementButtonIsDisabled`, `Counter_EC02b_AfterDecrementToZero_DecrementButtonBecomesDisabled` | `BlazorMAS.Tests/Components/Pages/CounterDecrementTests.cs` (new) | UC/EC IDs |
 
-### - [ ] S03-reset-count — UC-03 Reset (Wave 4)
+### - [x] S03-reset-count — UC-03 Reset (Wave 4)
 Derived from: UC-03, EC-03a, EC-03b
 Dependencies: S02-decrement-count (EC-03b asserts the "Decrement" button)
 Size: 2 files (UI 1, Tests 1), 3 tests
