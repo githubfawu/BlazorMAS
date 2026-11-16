@@ -15,6 +15,7 @@ C:\dev\BlazorMAS\BlazorMAS\obj\Debug\net10.0\BlazorMAS.AssemblyInfoInputs.cache
 C:\dev\BlazorMAS\BlazorMAS\obj\Debug\net10.0\BlazorMAS.AssemblyInfo.cs
 C:\dev\BlazorMAS\BlazorMAS\obj\Debug\net10.0\BlazorMAS.csproj.CoreCompileInputs.cache
 C:\dev\BlazorMAS\BlazorMAS\obj\Debug\net10.0\BlazorMAS.MvcApplicationPartsAssemblyInfo.cache
+C:\dev\BlazorMAS\BlazorMAS\obj\Debug\net10.0\BlazorMAS.sourcelink.json
 C:\dev\BlazorMAS\BlazorMAS\obj\Debug\net10.0\rjimswa.dswa.cache.json
 C:\dev\BlazorMAS\BlazorMAS\obj\Debug\net10.0\rjsmrazor.dswa.cache.json
 C:\dev\BlazorMAS\BlazorMAS\obj\Debug\net10.0\rjsmcshtml.dswa.cache.json

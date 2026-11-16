@@ -4,7 +4,7 @@ name: unit-tester-blazor
 argument-hint: "Provide plan_id and slice_id to test, scope=full for the full test run, or mode=run (+ changed layers, test issues) after a review fix. E.g.: plan_id=20260518-orders, slice_id=slice-1-placeorder"
 disable-model-invocation: false
 user-invocable: false
-model: [qwen3.8-flash-next-iq3_s (customendpoint)]
+model: [ig1/Qwen3-Coder-30B-A3B-Instruct-NVFP4 (customendpoint)]
 tools: ["read", "edit", "search", "execute"]
 ---
 

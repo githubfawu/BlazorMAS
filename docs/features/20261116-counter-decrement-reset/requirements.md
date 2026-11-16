@@ -1,3 +1,8 @@
+---
+archived: true
+archived_date: 2026-11-16
+---
+
 # Requirements — BlazorMAS Counter: Decrement & Reset
 plan_id: 20261116-counter-decrement-reset
 date: 2026-11-16

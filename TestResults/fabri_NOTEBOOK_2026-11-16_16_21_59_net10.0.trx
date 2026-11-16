@@ -1,0 +1,78 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TestRun id="ed1e65cc-b41d-4922-a151-31fd3a6f86a3" name="fabri@NOTEBOOK 2026-11-16 16:21:59" runUser="NOTEBOOK\fabri" xmlns="http://microsoft.com/schemas/VisualStudio/TeamTest/2010">
+  <Times creation="2026-11-16T16:21:59.3345982+01:00" queuing="2026-11-16T16:21:59.3345985+01:00" start="2026-11-16T16:21:56.7829098+01:00" finish="2026-11-16T16:21:59.3775182+01:00" />
+  <TestSettings name="default" id="bdfb93db-56bb-48ff-afda-ff83e83907fb">
+    <Deployment runDeploymentRoot="fabri_NOTEBOOK_2026-11-16_16_21_59" />
+  </TestSettings>
+  <Results>
+    <UnitTestResult executionId="5cbeeecc-6af8-4fbd-a9ee-65ad3f98d8a0" testId="130546fc-2a94-84a0-acd7-d8a8596bb3b0" testName="Counter_EC01b_WhenInitialCountIsNegative_CountStartsAtZero" computerName="NOTEBOOK" duration="00:00:01.5986034" startTime="2026-11-16T16:21:57.6221527+01:00" endTime="2026-11-16T16:21:59.2434014+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="5cbeeecc-6af8-4fbd-a9ee-65ad3f98d8a0" />
+    <UnitTestResult executionId="dd8c5b8f-0194-423a-83cf-a0e9da295bf3" testId="131bf256-9d1c-88b2-9102-957a106ac0d8" testName="Counter_EC03b_AfterReset_DecrementAndResetButtonsAreDisabled" computerName="NOTEBOOK" duration="00:00:00.0042793" startTime="2026-11-16T16:21:59.2794330+01:00" endTime="2026-11-16T16:21:59.2850314+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="dd8c5b8f-0194-423a-83cf-a0e9da295bf3" />
+    <UnitTestResult executionId="1780e785-b880-49e4-bef9-491c63fefc3f" testId="15f09e0b-24ac-89bb-a48f-4e5415df81de" testName="Counter_EC02b_AfterDecrementToZero_DecrementButtonBecomesDisabled" computerName="NOTEBOOK" duration="00:00:01.6017134" startTime="2026-11-16T16:21:57.6222227+01:00" endTime="2026-11-16T16:21:59.2434244+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="1780e785-b880-49e4-bef9-491c63fefc3f" />
+    <UnitTestResult executionId="7349a8c5-e14e-4720-85e9-10f33ca4d34e" testId="1eae944d-d80a-85d8-ba9a-7f0d1ec030a4" testName="Counter_EC01a_WhenCountIsMaxValue_IncrementButtonIsDisabled" computerName="NOTEBOOK" duration="00:00:01.5998790" startTime="2026-11-16T16:21:57.6221970+01:00" endTime="2026-11-16T16:21:59.2434363+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="7349a8c5-e14e-4720-85e9-10f33ca4d34e" />
+    <UnitTestResult executionId="d84e42e2-2075-47b2-9bf5-6d33911fd5b9" testId="13952e5d-9c85-8243-a315-7779a20b66ea" testName="Counter_EC03a_WhenCountIsZero_ResetButtonIsDisabled" computerName="NOTEBOOK" duration="00:00:00.7020135" startTime="2026-11-16T16:21:58.5355219+01:00" endTime="2026-11-16T16:21:59.2434542+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="d84e42e2-2075-47b2-9bf5-6d33911fd5b9" />
+    <UnitTestResult executionId="f19d5ed6-9c78-4900-851b-c744de190820" testId="188c9da1-06c5-862c-95da-7aa6144f275d" testName="Counter_UC03_Reset_FromFive_ShowsZero" computerName="NOTEBOOK" duration="00:00:01.6024934" startTime="2026-11-16T16:21:57.6221684+01:00" endTime="2026-11-16T16:21:59.2439470+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="f19d5ed6-9c78-4900-851b-c744de190820" />
+    <UnitTestResult executionId="cbded124-531a-44df-b1ea-cee527fae22d" testId="1486f66a-2455-8c76-b2ea-0b3ec2cf4902" testName="Counter_UC02_Decrement_FromTwo_ShowsOne" computerName="NOTEBOOK" duration="00:00:01.6006830" startTime="2026-11-16T16:21:57.6220663+01:00" endTime="2026-11-16T16:21:59.2434189+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="cbded124-531a-44df-b1ea-cee527fae22d" />
+    <UnitTestResult executionId="28e38cdc-05e2-4614-b341-5b66c95a787c" testId="1bbaf487-35b7-817f-b85c-c748c0540e6c" testName="Counter_EC02a_WhenCountIsZero_DecrementButtonIsDisabled" computerName="NOTEBOOK" duration="00:00:01.5999442" startTime="2026-11-16T16:21:57.6221233+01:00" endTime="2026-11-16T16:21:59.2434421+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="28e38cdc-05e2-4614-b341-5b66c95a787c" />
+    <UnitTestResult executionId="c06d9b8f-53c8-48ef-b302-9351594ada1c" testId="1820ee5a-6e55-84dc-b36a-3ed332989ebe" testName="Counter_UC01_Increment_FromZero_ShowsOne" computerName="NOTEBOOK" duration="00:00:01.6007058" startTime="2026-11-16T16:21:57.6221140+01:00" endTime="2026-11-16T16:21:59.2434568+01:00" testType="13cdc9d9-ddb5-4fa4-a97d-d965ccfc6d4b" outcome="Passed" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" relativeResultsDirectory="c06d9b8f-53c8-48ef-b302-9351594ada1c" />
+  </Results>
+  <TestDefinitions>
+    <UnitTest name="Counter_UC01_Increment_FromZero_ShowsOne" storage="c:\dev\blazormas\blazormas.tests\bin\debug\net10.0\blazormas.tests.dll" id="1820ee5a-6e55-84dc-b36a-3ed332989ebe">
+      <Execution id="c06d9b8f-53c8-48ef-b302-9351594ada1c" />
+      <TestMethod codeBase="C:\dev\BlazorMAS\BlazorMAS.Tests\bin\Debug\net10.0\BlazorMAS.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="BlazorMAS.Tests.Components.Pages.CounterIncrementTests" name="Counter_UC01_Increment_FromZero_ShowsOne" />
+    </UnitTest>
+    <UnitTest name="Counter_EC01b_WhenInitialCountIsNegative_CountStartsAtZero" storage="c:\dev\blazormas\blazormas.tests\bin\debug\net10.0\blazormas.tests.dll" id="130546fc-2a94-84a0-acd7-d8a8596bb3b0">
+      <Execution id="5cbeeecc-6af8-4fbd-a9ee-65ad3f98d8a0" />
+      <TestMethod codeBase="C:\dev\BlazorMAS\BlazorMAS.Tests\bin\Debug\net10.0\BlazorMAS.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="BlazorMAS.Tests.Components.Pages.CounterIncrementTests" name="Counter_EC01b_WhenInitialCountIsNegative_CountStartsAtZero" />
+    </UnitTest>
+    <UnitTest name="Counter_EC03b_AfterReset_DecrementAndResetButtonsAreDisabled" storage="c:\dev\blazormas\blazormas.tests\bin\debug\net10.0\blazormas.tests.dll" id="131bf256-9d1c-88b2-9102-957a106ac0d8">
+      <Execution id="dd8c5b8f-0194-423a-83cf-a0e9da295bf3" />
+      <TestMethod codeBase="C:\dev\BlazorMAS\BlazorMAS.Tests\bin\Debug\net10.0\BlazorMAS.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="BlazorMAS.Tests.Components.Pages.CounterResetTests" name="Counter_EC03b_AfterReset_DecrementAndResetButtonsAreDisabled" />
+    </UnitTest>
+    <UnitTest name="Counter_EC02b_AfterDecrementToZero_DecrementButtonBecomesDisabled" storage="c:\dev\blazormas\blazormas.tests\bin\debug\net10.0\blazormas.tests.dll" id="15f09e0b-24ac-89bb-a48f-4e5415df81de">
+      <Execution id="1780e785-b880-49e4-bef9-491c63fefc3f" />
+      <TestMethod codeBase="C:\dev\BlazorMAS\BlazorMAS.Tests\bin\Debug\net10.0\BlazorMAS.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="BlazorMAS.Tests.Components.Pages.CounterDecrementTests" name="Counter_EC02b_AfterDecrementToZero_DecrementButtonBecomesDisabled" />
+    </UnitTest>
+    <UnitTest name="Counter_EC01a_WhenCountIsMaxValue_IncrementButtonIsDisabled" storage="c:\dev\blazormas\blazormas.tests\bin\debug\net10.0\blazormas.tests.dll" id="1eae944d-d80a-85d8-ba9a-7f0d1ec030a4">
+      <Execution id="7349a8c5-e14e-4720-85e9-10f33ca4d34e" />
+      <TestMethod codeBase="C:\dev\BlazorMAS\BlazorMAS.Tests\bin\Debug\net10.0\BlazorMAS.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="BlazorMAS.Tests.Components.Pages.CounterIncrementTests" name="Counter_EC01a_WhenCountIsMaxValue_IncrementButtonIsDisabled" />
+    </UnitTest>
+    <UnitTest name="Counter_UC02_Decrement_FromTwo_ShowsOne" storage="c:\dev\blazormas\blazormas.tests\bin\debug\net10.0\blazormas.tests.dll" id="1486f66a-2455-8c76-b2ea-0b3ec2cf4902">
+      <Execution id="cbded124-531a-44df-b1ea-cee527fae22d" />
+      <TestMethod codeBase="C:\dev\BlazorMAS\BlazorMAS.Tests\bin\Debug\net10.0\BlazorMAS.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="BlazorMAS.Tests.Components.Pages.CounterDecrementTests" name="Counter_UC02_Decrement_FromTwo_ShowsOne" />
+    </UnitTest>
+    <UnitTest name="Counter_EC03a_WhenCountIsZero_ResetButtonIsDisabled" storage="c:\dev\blazormas\blazormas.tests\bin\debug\net10.0\blazormas.tests.dll" id="13952e5d-9c85-8243-a315-7779a20b66ea">
+      <Execution id="d84e42e2-2075-47b2-9bf5-6d33911fd5b9" />
+      <TestMethod codeBase="C:\dev\BlazorMAS\BlazorMAS.Tests\bin\Debug\net10.0\BlazorMAS.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="BlazorMAS.Tests.Components.Pages.CounterResetTests" name="Counter_EC03a_WhenCountIsZero_ResetButtonIsDisabled" />
+    </UnitTest>
+    <UnitTest name="Counter_UC03_Reset_FromFive_ShowsZero" storage="c:\dev\blazormas\blazormas.tests\bin\debug\net10.0\blazormas.tests.dll" id="188c9da1-06c5-862c-95da-7aa6144f275d">
+      <Execution id="f19d5ed6-9c78-4900-851b-c744de190820" />
+      <TestMethod codeBase="C:\dev\BlazorMAS\BlazorMAS.Tests\bin\Debug\net10.0\BlazorMAS.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="BlazorMAS.Tests.Components.Pages.CounterResetTests" name="Counter_UC03_Reset_FromFive_ShowsZero" />
+    </UnitTest>
+    <UnitTest name="Counter_EC02a_WhenCountIsZero_DecrementButtonIsDisabled" storage="c:\dev\blazormas\blazormas.tests\bin\debug\net10.0\blazormas.tests.dll" id="1bbaf487-35b7-817f-b85c-c748c0540e6c">
+      <Execution id="28e38cdc-05e2-4614-b341-5b66c95a787c" />
+      <TestMethod codeBase="C:\dev\BlazorMAS\BlazorMAS.Tests\bin\Debug\net10.0\BlazorMAS.Tests.dll" adapterTypeName="executor://mstestadapter/v4" className="BlazorMAS.Tests.Components.Pages.CounterDecrementTests" name="Counter_EC02a_WhenCountIsZero_DecrementButtonIsDisabled" />
+    </UnitTest>
+  </TestDefinitions>
+  <TestEntries>
+    <TestEntry testId="130546fc-2a94-84a0-acd7-d8a8596bb3b0" executionId="5cbeeecc-6af8-4fbd-a9ee-65ad3f98d8a0" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="131bf256-9d1c-88b2-9102-957a106ac0d8" executionId="dd8c5b8f-0194-423a-83cf-a0e9da295bf3" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="15f09e0b-24ac-89bb-a48f-4e5415df81de" executionId="1780e785-b880-49e4-bef9-491c63fefc3f" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1eae944d-d80a-85d8-ba9a-7f0d1ec030a4" executionId="7349a8c5-e14e-4720-85e9-10f33ca4d34e" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="13952e5d-9c85-8243-a315-7779a20b66ea" executionId="d84e42e2-2075-47b2-9bf5-6d33911fd5b9" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="188c9da1-06c5-862c-95da-7aa6144f275d" executionId="f19d5ed6-9c78-4900-851b-c744de190820" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1486f66a-2455-8c76-b2ea-0b3ec2cf4902" executionId="cbded124-531a-44df-b1ea-cee527fae22d" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1bbaf487-35b7-817f-b85c-c748c0540e6c" executionId="28e38cdc-05e2-4614-b341-5b66c95a787c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestEntry testId="1820ee5a-6e55-84dc-b36a-3ed332989ebe" executionId="c06d9b8f-53c8-48ef-b302-9351594ada1c" testListId="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+  </TestEntries>
+  <TestLists>
+    <TestList name="Ergebnisse nicht in einer Liste" id="8c84fa94-04c1-424b-9868-57a2d4851a1d" />
+    <TestList name="Alle geladenen Ergebnisse" id="19431567-8539-422a-85d7-44ee4e166bda" />
+  </TestLists>
+  <ResultSummary outcome="Completed">
+    <Counters total="9" executed="9" passed="9" failed="0" error="0" timeout="0" aborted="0" inconclusive="0" passedButRunAborted="0" notRunnable="0" notExecuted="0" disconnected="0" warning="0" completed="0" inProgress="0" pending="0" />
+    <Output>
+      <StdOut>Testparallelisierung aktiviert für C:\dev\BlazorMAS\BlazorMAS.Tests\bin\Debug\net10.0\BlazorMAS.Tests.dll (Workers: 8, Scope: MethodLevel)&#xD;
+</StdOut>
+    </Output>
+  </ResultSummary>
+</TestRun>
