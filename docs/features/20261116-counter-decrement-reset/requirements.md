@@ -1,3 +1,15 @@
+---
+type: requirements
+plan_id: 20261116-counter-decrement-reset
+feature: Counter: Decrement & Reset
+status: complete
+created: 2026-11-16
+updated: 2026-11-16
+tags: [feature, blazor]
+related: [README.md, architecture.md, decisions.md, plan.md]
+archived: true
+archived_date: 2026-11-16
+---
 # Requirements — BlazorMAS Counter: Decrement & Reset
 plan_id: 20261116-counter-decrement-reset
 date: 2026-11-16

@@ -7,13 +7,56 @@
 
 <p role="status">Current count: @currentCount</p>
 
-<button class="btn btn-primary" @onclick="IncrementCount">Click me</button>
+<button class="btn btn-primary" @onclick="IncrementCount" disabled="@(currentCount == int.MaxValue)">Click me</button>
+@* EC-02a: Decrement is disabled at 0; EC-02b: disabled immediately once Count reaches 0.
+   Decision 2: directly after "Click me"; decision 4: inline sibling, no wrapper. *@
+<button class="btn btn-secondary" @onclick="DecrementCount" disabled="@(currentCount == 0)">Decrement</button>
+@* EC-03a: Reset is disabled at 0; EC-03b: disabled immediately once Count reaches 0.
+   Decision 1: btn-outline-danger, no confirmation dialog; decision 2: last in the row;
+   decision 4: inline sibling, no wrapper. *@
+<button class="btn btn-outline-danger" @onclick="ResetCount" disabled="@(currentCount == 0)">Reset</button>
 
 @code {
+    /// <summary>
+    /// Test hook that sets the starting Count once on first parameter set (decision 1).
+    /// Not exposed by any UI; negative values are clamped to 0 (EC-01b).
+    /// </summary>
+    [Parameter]
+    public int InitialCount { get; set; }
+
     private int currentCount = 0;
+
+    // Decision 2: InitialCount is applied exactly once here, never in OnParametersSet.
+    protected override void OnInitialized()
+    {
+        // EC-01b: negative InitialCount starts Count at 0.
+        currentCount = Math.Max(0, InitialCount);
+    }
 
     private void IncrementCount()
     {
-        currentCount++;
+        // UC-01: raise Count by 1. EC-01a / decision 3: no increment at int.MaxValue,
+        // so no overflow even if the click event fires while the button is disabled.
+        if (currentCount < int.MaxValue)
+        {
+            currentCount++;
+        }
+    }
+
+    private void DecrementCount()
+    {
+        // UC-02: lower Count by 1. EC-02a / decision 3: no decrement at 0,
+        // so Count never goes negative even if the click event fires while the button is disabled.
+        if (currentCount > 0)
+        {
+            currentCount--;
+        }
+    }
+
+    private void ResetCount()
+    {
+        // UC-03 / decision 3: set Count directly to 0, not via repeated Decrement.
+        // EC-03b: with Count at 0 the "Decrement" and "Reset" buttons are disabled.
+        currentCount = 0;
     }
 }
