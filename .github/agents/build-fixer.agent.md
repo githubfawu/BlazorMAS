@@ -4,7 +4,7 @@ name: build-fixer
 argument-hint: "Provide scope: slice or full. E.g.: scope=slice, slice_id=slice-1-placeorder"
 disable-model-invocation: false
 user-invocable: false
-model: [qwen3.8-flash-next-iq3_s (customendpoint)]
+model: [Claude Sonnet 5.5 (copilot)]
 tools: ["read", "edit", "search", "execute", "todo"]
 ---
 
