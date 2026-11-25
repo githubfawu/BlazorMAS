@@ -4,7 +4,7 @@ name: orchestrator-blazor
 argument-hint: "Describe your project or point to a requirements file. E.g.: 'Build an order system' or 'Read docs/_work/requirements.md and start workflow'"
 disable-model-invocation: true
 user-invocable: true
-model: [Claude Sonnet 5.5 (copilot)]
+model: [qwen3.8-flash-next-iq3_s (customendpoint)]
 tools: ["read", "search", "agent", "todo"]
 agents: ["clarify-blazor", "planner-blazor", "implementer-blazor", "build-fixer", "unit-tester-blazor", "security-reviewer", "reviewer-blazor", "documenter-blazor", "validator-blazor"]
 handoffs:

@@ -4,7 +4,7 @@ name: reviewer-blazor
 argument-hint: "Provide plan_id, batch_id and the slice files of the batch (mode=delta: previous issue list + changed files). E.g.: plan_id=20260518-orders, batch_id=R1, slices=docs/_work/slices/S01-place-order.md, docs/_work/slices/S02-list-orders.md"
 disable-model-invocation: false
 user-invocable: false
-model: [Claude Opus 5.5 (copilot)]
+model: [qwen3.8-flash-next-iq3_s (customendpoint)]
 tools: ["read", "search"]
 ---
 

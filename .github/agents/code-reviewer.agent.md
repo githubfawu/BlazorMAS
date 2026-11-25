@@ -3,7 +3,7 @@ description: "Code Reviewer: Performs a standalone code review for a static repo
 name: code-reviewer
 argument-hint: "Provide scope=<path> (e.g. scope=fullrepo | scope=MAS_BlazorWebApp/Components/) OR commits=<start>..<end> for a commit-range/PR review (add pr=<url> as a label only, it is not fetched). E.g.: commits=3a647cd..b060f9c, pr=https://github.com/githubfawu/MAS_BlazorWebApp/pull/1"
 user-invocable: true
-model: [Claude Opus 5.5 (copilot)]
+model: [qwen3.8-flash-next-iq3_s (customendpoint)]
 tools: ["read", "search", "execute"]
 ---
 
