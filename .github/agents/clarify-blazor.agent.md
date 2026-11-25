@@ -4,7 +4,7 @@ name: clarify-blazor
 argument-hint: "Provide initial requirements as text or point to an MD file: 'Read docs/_work/initial.md' or describe the feature directly."
 disable-model-invocation: false
 user-invocable: false
-model: [Claude Sonnet 5.5 (copilot)]
+model: [qwen3.8-flash-next-iq3_s (customendpoint)]
 tools: ["vscode/askQuestions", "read", "edit", "search", "todo"]
 ---
 

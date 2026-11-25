@@ -4,7 +4,7 @@ name: planner-blazor
 argument-hint: "Provide plan_id and path to requirements file. E.g.: plan_id=20260518-orders, requirements=docs/_work/requirements.md — or mode=cleanup [archive_to=docs/features/{folder}/] to clear docs/_work/ before a fresh run"
 disable-model-invocation: false
 user-invocable: false
-model: [Claude Opus 5.5 (copilot)]
+model: [qwen3.8-flash-next-iq3_s (customendpoint)]
 tools: ["read", "edit", "search", "execute", "todo"]
 ---
 
