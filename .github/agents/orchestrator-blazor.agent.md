@@ -266,7 +266,7 @@ Delegate to `validator-blazor` with `plan_id`, `docs_folder=docs/features/{PBI-o
 
 > **Fresh context principle:** like the reviewer, the validator runs as a separate subagent and never receives the implementation conversation — only the run log, the archived requirements/plan, the source/test files, and the docs.
 
-The validator rates `implementer-blazor`, `build-fixer` (only if it had to fix something, otherwise `n/a`), `unit-tester-blazor` and `documenter-blazor` from 1 to 10 and writes `docs/validations/Validation{NNN}.md` (next free sequential number). It is informational — it never reopens a gate or triggers rework on its own.
+The validator rates `implementer-blazor`, `build-fixer` (only if it had to fix something, otherwise `n/a`), `unit-tester-blazor` and `documenter-blazor` from 1 to 10, assesses `planner-blazor` and `orchestrator-blazor` in text only (no score) and writes `docs/validations/Validation{NNN}.md` (next free sequential number). It is informational — it never reopens a gate or triggers rework on its own.
 
 Show the final summary:
 

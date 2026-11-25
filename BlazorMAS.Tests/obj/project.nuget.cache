@@ -1,0 +1,24 @@
+{
+  "version": 2,
+  "dgSpecHash": "QLI7xle3B9Y=",
+  "success": true,
+  "projectFilePath": "C:\\dev\\BlazorMAS\\BlazorMAS.Tests\\BlazorMAS.Tests.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\fabri\\.nuget\\packages\\microsoft.applicationinsights\\2.23.0\\microsoft.applicationinsights.2.23.0.nupkg.sha512",
+    "C:\\Users\\fabri\\.nuget\\packages\\microsoft.codecoverage\\17.14.1\\microsoft.codecoverage.17.14.1.nupkg.sha512",
+    "C:\\Users\\fabri\\.nuget\\packages\\microsoft.net.test.sdk\\17.14.1\\microsoft.net.test.sdk.17.14.1.nupkg.sha512",
+    "C:\\Users\\fabri\\.nuget\\packages\\microsoft.testing.extensions.telemetry\\1.7.3\\microsoft.testing.extensions.telemetry.1.7.3.nupkg.sha512",
+    "C:\\Users\\fabri\\.nuget\\packages\\microsoft.testing.extensions.trxreport.abstractions\\1.7.3\\microsoft.testing.extensions.trxreport.abstractions.1.7.3.nupkg.sha512",
+    "C:\\Users\\fabri\\.nuget\\packages\\microsoft.testing.extensions.vstestbridge\\1.7.3\\microsoft.testing.extensions.vstestbridge.1.7.3.nupkg.sha512",
+    "C:\\Users\\fabri\\.nuget\\packages\\microsoft.testing.platform\\1.7.3\\microsoft.testing.platform.1.7.3.nupkg.sha512",
+    "C:\\Users\\fabri\\.nuget\\packages\\microsoft.testing.platform.msbuild\\1.7.3\\microsoft.testing.platform.msbuild.1.7.3.nupkg.sha512",
+    "C:\\Users\\fabri\\.nuget\\packages\\microsoft.testplatform.adapterutilities\\17.13.0\\microsoft.testplatform.adapterutilities.17.13.0.nupkg.sha512",
+    "C:\\Users\\fabri\\.nuget\\packages\\microsoft.testplatform.objectmodel\\17.14.1\\microsoft.testplatform.objectmodel.17.14.1.nupkg.sha512",
+    "C:\\Users\\fabri\\.nuget\\packages\\microsoft.testplatform.testhost\\17.14.1\\microsoft.testplatform.testhost.17.14.1.nupkg.sha512",
+    "C:\\Users\\fabri\\.nuget\\packages\\mstest.analyzers\\3.9.3\\mstest.analyzers.3.9.3.nupkg.sha512",
+    "C:\\Users\\fabri\\.nuget\\packages\\mstest.testadapter\\3.9.3\\mstest.testadapter.3.9.3.nupkg.sha512",
+    "C:\\Users\\fabri\\.nuget\\packages\\mstest.testframework\\3.9.3\\mstest.testframework.3.9.3.nupkg.sha512",
+    "C:\\Users\\fabri\\.nuget\\packages\\newtonsoft.json\\13.0.3\\newtonsoft.json.13.0.3.nupkg.sha512"
+  ],
+  "logs": []
+}

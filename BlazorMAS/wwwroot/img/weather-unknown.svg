@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 24 24" role="img" aria-label="unbekanntes Wetter">
+  <!-- Neutrales Fallback-Symbol für nicht abbildbare WMO-Codes (S01 decision 3). -->
+  <path fill="#90a4ae" d="M6.5 20a4.5 4.5 0 0 1-.42-8.98 6 6 0 0 1 11.66-1.6A4.75 4.75 0 0 1 17.25 20H6.5Z"/>
+  <path fill="#ffffff" d="M12 8.25c-1.6 0-2.9 1.02-3.1 2.42h1.72c.1-.66.72-1.12 1.4-1.12.8 0 1.4.52 1.4 1.2 0 .55-.3.86-1.02 1.4-.82.6-1.16 1.1-1.12 2.05v.3h1.7v-.2c-.03-.55.16-.85.86-1.36.98-.7 1.56-1.42 1.56-2.44 0-1.6-1.5-2.25-3.4-2.25Zm-.86 7.4h1.8v1.8h-1.8v-1.8Z"/>
+</svg>

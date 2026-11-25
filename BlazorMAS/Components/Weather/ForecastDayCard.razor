@@ -1,0 +1,69 @@
+@using System.Globalization
+@using BlazorMAS.Weather
+
+@* UC-02 Schritt 6 / UC-04 Schritt 3: Tageskarte der Fünf-Tage-Prognose (decision 4).
+   Symbol von Material Design Icons (Templarian) via WeatherIcons.BASE_URL (Entscheidung B1);
+   bei fehlendem CDN-Symbol lokaler Fallback /img/weather-unknown.svg. *@
+<div class="card h-100 @(IsToday ? "border-primary" : null)">
+    <div class="card-body">
+        <h5 class="card-title">
+            @Day.Date.ToString("d", CultureInfo.CurrentCulture)
+            @if (IsToday)
+            {
+                <span class="badge text-bg-primary align-middle">Heute</span>
+            }
+        </h5>
+
+        <div class="d-flex align-items-center gap-2 my-2">
+            @* R3-09: alt="" — das Bild ist dekorativ, der Zustandstext steht sichtbar daneben. *@
+            <img src="@SymbolUrl" alt="" width="48" height="48"
+                 onerror="this.onerror=null;this.src='@WeatherConditionInfo.FALLBACK_ICON_PATH';" />
+            <span>@Day.Condition.Description()</span>
+        </div>
+
+        <p class="card-text">
+            @Day.TemperatureMaxC.ToString("0", CultureInfo.CurrentCulture) /
+            @Day.TemperatureMinC.ToString("0", CultureInfo.CurrentCulture) °C
+        </p>
+
+        @* "Jetzt"-Temperatur nur auf der heutigen Karte, wenn gesetzt (S03 decision 4). *@
+        @if (IsToday && Day.CurrentTemperatureC is not null)
+        {
+            <p class="card-text">Jetzt: @Day.CurrentTemperatureC.Value.ToString("0", CultureInfo.CurrentCulture) °C</p>
+        }
+
+        <p class="card-text small text-muted">
+            Wind: @Day.WindSpeedMaxKmh.ToString("0", CultureInfo.CurrentCulture) km/h ·
+            Böen: @Day.WindGustsMaxKmh.ToString("0", CultureInfo.CurrentCulture) km/h
+        </p>
+
+        @* UV-Index aufgerundet — konsistent zu SunProtectionAdvice.Derive (Math.Ceiling, R3-04);
+           "k/A" bei fehlendem Wert (S04 decision 2). *@
+        <p class="card-text">
+            UV-Index: @(Day.UvIndexMax is null ? "k/A" : Math.Ceiling(Day.UvIndexMax.Value).ToString("0", CultureInfo.CurrentCulture))
+        </p>
+
+        @* Sonnencreme-Empfehlung nur ableitbar rendern (S04 decision 2). *@
+        @if (Advice is not null)
+        {
+            <p class="card-text small">Sonnenschutz: @Advice.Text</p>
+        }
+    </div>
+</div>
+
+@code {
+    [Parameter] public required DailyWeather Day { get; set; }
+    [Parameter] public bool IsToday { get; set; }
+
+    /// <summary>Sonnenschutz-Empfehlung des Tages (UC-04 Schritt 3); <see langword="null"/> ohne UV-Daten.</summary>
+    private SunProtectionAdvice? Advice => SunProtectionAdvice.Derive(Day.UvIndexMax);
+
+    /// <summary>
+    /// Symbol-URL: ein führender "/" ist app-relativ (lokaler Fallback), sonst wird der Pfad
+    /// an <see cref="WeatherIcons.BASE_URL"/> angehängt (Entscheidung B1).
+    /// </summary>
+    private string SymbolUrl =>
+        Day.Condition.SymbolPath().StartsWith('/')
+            ? Day.Condition.SymbolPath()
+            : WeatherIcons.BASE_URL + Day.Condition.SymbolPath();
+}

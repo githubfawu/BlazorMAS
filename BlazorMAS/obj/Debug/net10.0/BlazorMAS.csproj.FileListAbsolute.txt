@@ -83,3 +83,16 @@ C:\dev\BlazorMAS\BlazorMAS\obj\Debug\net10.0\refint\BlazorMAS.dll
 C:\dev\BlazorMAS\BlazorMAS\obj\Debug\net10.0\BlazorMAS.pdb
 C:\dev\BlazorMAS\BlazorMAS\obj\Debug\net10.0\BlazorMAS.genruntimeconfig.cache
 C:\dev\BlazorMAS\BlazorMAS\obj\Debug\net10.0\ref\BlazorMAS.dll
+c:\dev\BlazorMAS\BlazorMAS\obj\Debug\net10.0\BlazorMAS.sourcelink.json
+C:\dev\BlazorMAS\BlazorMAS\obj\Debug\net10.0\compressed\hdiilf2793-{0}-rllzhaxbjj-rllzhaxbjj.gz
+C:\dev\BlazorMAS\BlazorMAS\obj\Debug\net10.0\compressed\lczfl3dlc6-{0}-fpijkden1j-fpijkden1j.gz
+C:\dev\BlazorMAS\BlazorMAS\obj\Debug\net10.0\compressed\lqcraahei3-{0}-e3kn767q17-e3kn767q17.gz
+C:\dev\BlazorMAS\BlazorMAS\obj\Debug\net10.0\compressed\mevblx365t-{0}-x0q8yeuq77-x0q8yeuq77.gz
+C:\dev\BlazorMAS\BlazorMAS\obj\Debug\net10.0\compressed\3bdp1o8wl2-{0}-rhq01sh8ea-rhq01sh8ea.gz
+C:\dev\BlazorMAS\BlazorMAS\obj\Debug\net10.0\compressed\vdlqcd46ci-{0}-3nzwx5wbyx-3nzwx5wbyx.gz
+C:\dev\BlazorMAS\BlazorMAS\obj\Debug\net10.0\compressed\a4mazv8wz1-{0}-b6ibl6zwvz-b6ibl6zwvz.gz
+C:\dev\BlazorMAS\BlazorMAS\obj\Debug\net10.0\compressed\vsc2lqeua0-{0}-wbt3sxg84d-wbt3sxg84d.gz
+C:\dev\BlazorMAS\BlazorMAS\obj\Debug\net10.0\compressed\tcifkobs14-{0}-o9eecgr7b9-o9eecgr7b9.gz
+C:\dev\BlazorMAS\BlazorMAS\obj\Debug\net10.0\compressed\i0vis6ve7h-{0}-8cejtqy768-8cejtqy768.gz
+C:\dev\BlazorMAS\BlazorMAS\obj\Debug\net10.0\compressed\utdvw76iob-{0}-wnz23qra67-wnz23qra67.gz
+C:\dev\BlazorMAS\BlazorMAS\obj\Debug\net10.0\compressed\nobp1le7s5-{0}-mo11d2ajr7-mo11d2ajr7.gz

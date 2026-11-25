@@ -1,64 +1,114 @@
 ﻿@page "/weather"
-@attribute [StreamRendering]
+@rendermode InteractiveServer
+@using BlazorMAS.Services
+@inject WeatherCache WeatherCache
+@inject ILogger<Weather> Logger
+@implements IDisposable
 
-<PageTitle>Weather</PageTitle>
+<PageTitle>Wettervorhersage</PageTitle>
 
-<h1>Weather</h1>
+<h1>Wettervorhersage</h1>
 
-<p>This component demonstrates showing data.</p>
+@* UC-03 Schritt 4: Bei Ortwechsel wird _selected gesetzt und _forecast erst nach erfolgreichem
+   Cache-/Ladezugriff vollständig ausgetauscht — alte Daten des Vorortes sind danach weg. *@
+<LocationSearch OnLocationSelected="OnLocationSelectedAsync" />
 
-@if (forecasts == null)
+@if (_loading)
 {
-    <p><em>Loading...</em></p>
+    <p class="mt-3" role="status"><em>Wird geladen…</em></p>
 }
-else
+
+@* EC-02a (decision 3): Fehleralarm unabhängig von den Daten sichtbar; alte Daten bleiben stehen. *@
+@if (_loadError is not null)
 {
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Date</th>
-                <th aria-label="Temperature in Celsius">Temp. (C)</th>
-                <th aria-label="Temperature in Fahrenheit">Temp. (F)</th>
-                <th>Summary</th>
-            </tr>
-        </thead>
-        <tbody>
-            @foreach (var forecast in forecasts)
-            {
-                <tr>
-                    <td>@forecast.Date.ToShortDateString()</td>
-                    <td>@forecast.TemperatureC</td>
-                    <td>@forecast.TemperatureF</td>
-                    <td>@forecast.Summary</td>
-                </tr>
-            }
-        </tbody>
-    </table>
+    <div class="alert alert-danger mt-3" role="alert">
+        @_loadError
+        @if (_selected is not null)
+        {
+            <button type="button" class="btn btn-outline-danger ms-2" disabled="@_loading" @onclick="RetryAsync">Erneut versuchen</button>
+        }
+    </div>
 }
+
+@if (_forecast is not null)
+{
+    @* SECURITY: review required — der gerenderte Ortsname stammt aus nutzer-gewählter Freitextsuche. *@
+    <h2 class="mt-4 h4">@_forecast.Location.Name</h2>
+    <div class="row g-3 mt-1">
+        @* R3-03: "Heute" ist der erste Tag der Prognose (Server- und Dienstzeit können abweichen). *@
+        @foreach (var day in _forecast.Days)
+        {
+            <div class="col-12 col-sm-6 col-lg">
+                <ForecastDayCard Day="day" IsToday="@(day.Date == ForecastToday)" />
+            </div>
+        }
+    </div>
+}
+
+@* Attribution (menschliche Entscheidung B1): Datenquelle Open-Meteo, Icons von
+   Material Design Icons (Templarian) via jsDelivr, Lizenz CC-BY 4.0. *@
+<footer class="mt-5 pb-4 small text-muted">
+    Wetterdaten von <a href="https://open-meteo.com/">Open-Meteo</a> ·
+    Icons von <a href="https://materialdesignicons.com/">Material Design Icons (Templarian)</a>,
+    Lizenz <a href="https://creativecommons.org/licenses/by/4.0/">CC-BY 4.0</a>
+</footer>
 
 @code {
-    private WeatherForecast[]? forecasts;
+    private BlazorMAS.Weather.Location? _selected;
+    private BlazorMAS.Weather.WeatherForecast? _forecast;
+    private string? _loadError;
+    private bool _loading;
+    private CancellationTokenSource? _loadCts;
 
-    protected override async Task OnInitializedAsync()
+    /// <summary>R3-03: "Heute" = Datum des ersten Prognosetages (nicht <see cref="DateTime.Now"/>); <see langword="null"/> ohne Daten.</summary>
+    private DateOnly? ForecastToday => _forecast is { Days.Count: > 0 } forecast ? forecast.Days[0].Date : null;
+
+    /// <summary>UC-03 Schritt 4 (Critical code): vollständiger Austausch — _selected sofort, _forecast erst nach Erfolg.</summary>
+    private Task OnLocationSelectedAsync(BlazorMAS.Weather.Location location)
     {
-        // Simulate asynchronous loading to demonstrate streaming rendering
-        await Task.Delay(500);
+        _selected = location;
+        return LoadAsync(location); // setzt _forecast erst nach Erfolg -> bei Fehler bleiben alte Daten stehen
+    }
 
-        var startDate = DateOnly.FromDateTime(DateTime.Now);
-        var summaries = new[] { "Freezing", "Bracing", "Chilly", "Cool", "Mild", "Warm", "Balmy", "Hot", "Sweltering", "Scorching" };
-        forecasts = Enumerable.Range(1, 5).Select(index => new WeatherForecast
+    /// <summary>
+    /// UC-03 Schritte 2–3: Prognose über WeatherCache laden (Cache oder Frischladung); EC-02a: alte Daten
+    /// bleiben unverändert (decision 3). R3-02: ein laufender Ladevorgang wird abgebrochen, und eine
+    /// veraltete Antwort (Ort inzwischen gewechselt) wird verworfen.
+    /// </summary>
+    private async Task LoadAsync(BlazorMAS.Weather.Location location)
+    {
+        _loadCts?.Cancel();
+        _loadCts?.Dispose();
+        var cts = _loadCts = new CancellationTokenSource();
+        _loading = true;
+        _loadError = null;
+        try
         {
-            Date = startDate.AddDays(index),
-            TemperatureC = Random.Shared.Next(-20, 55),
-            Summary = summaries[Random.Shared.Next(summaries.Length)]
-        }).ToArray();
+            var fresh = await WeatherCache.GetOrLoadAsync(location, cts.Token);
+            if (location != _selected) { return; } // R3-02: veraltete Antwort eines früheren Ortes verwerfen
+            _forecast = fresh;          // erst nach Erfolg zuweisen -> vollständiger Austausch (UC-03 Schritt 4)
+        }
+        catch (OperationCanceledException)
+        {
+            return; // R3-02: ein neuerer Ladevorgang (oder Dispose) hat diesen ersetzt
+        }
+        catch (WeatherServiceException ex)
+        {
+            if (!ReferenceEquals(cts, _loadCts)) { return; } // R3-02: Fehler eines bereits ersetzten Ladevorgangs ignorieren
+            // R3-05: fester Text statt ex.Message (keine technischen Details in der UI); Ursache geht ins Log.
+            Logger.LogWarning(ex, "Forecast load failed");
+            _loadError = "Wetterdaten konnten nicht geladen werden. Bitte erneut versuchen.";
+            // _forecast bewusst unverändert
+        }
+        finally
+        {
+            if (ReferenceEquals(cts, _loadCts)) { _loading = false; }
+        }
     }
 
-    private class WeatherForecast
-    {
-        public DateOnly Date { get; set; }
-        public int TemperatureC { get; set; }
-        public string? Summary { get; set; }
-        public int TemperatureF => 32 + (int)(TemperatureC / 0.5556);
-    }
+    /// <summary>EC-02a (decision 3): "Erneut versuchen" wiederholt den Ladeaufruf mit dem zuletzt gewählten Ort.</summary>
+    private Task RetryAsync() => _selected is null ? Task.CompletedTask : LoadAsync(_selected);
+
+    /// <summary>R3-02: beim Abbau der Komponente einen laufenden Ladevorgang abbrechen.</summary>
+    public void Dispose() => _loadCts?.Cancel();
 }

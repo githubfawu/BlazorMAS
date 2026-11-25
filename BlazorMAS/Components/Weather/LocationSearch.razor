@@ -1,0 +1,183 @@
+@using BlazorMAS.Services
+@using BlazorMAS.Weather
+@inject LocationSearchService Search
+@inject ILogger<LocationSearch> Logger
+@implements IDisposable
+
+@* UC-01 SearchLocation: Suchfeld mit Debounce (300 ms), Vorschlagsliste (max. MAX_RESULTS),
+   Auswahl per Klick oder Pfeiltasten + Enter. Die Suchregeln (Mindestlänge, Begrenzung)
+   liegen in LocationSearchService — dieses Component enthält nur Debounce/Abbruch/Rendering.
+   Die Auswahl wird nur als EventCallback gemeldet; das Laden der Daten passiert in S05. *@
+
+<div class="location-search position-relative">
+    <input type="search"
+           class="form-control"
+           placeholder="Ort oder Postleitzahl suchen"
+           aria-label="Ort oder Postleitzahl suchen"
+           role="combobox"
+           aria-expanded="@(_candidates.Count > 0 ? "true" : "false")"
+           aria-autocomplete="list"
+           value="@_query"
+           @oninput="@(e => OnInputAsync(e.Value as string ?? string.Empty))"
+           @onkeydown="OnKeyDownAsync" />
+
+    @if (_notice is not null)
+    {
+        <div class="text-muted small mt-1" role="status">@_notice</div>
+    }
+
+    @if (_candidates.Count > 0)
+    {
+        <ul class="list-group position-absolute start-0 end-0 shadow-sm" role="listbox" style="z-index: 10;">
+            @for (var i = 0; i < _candidates.Count; i++)
+            {
+                var candidate = _candidates[i];
+                var index = i;
+                <li role="option" aria-selected="@(index == _activeIndex)"
+                    class="list-group-item list-group-item-action @(index == _activeIndex ? "active" : null)"
+                    @onclick="() => SelectLocationAsync(candidate)">
+                    @candidate.Name
+                    @if (candidate.Region is not null)
+                    {
+                        <span class="text-muted">, @candidate.Region</span>
+                    }
+                    @if (candidate.Country is not null)
+                    {
+                        <span class="text-muted">, @candidate.Country</span>
+                    }
+                    @if (candidate.PostalCode is not null)
+                    {
+                        <span class="text-muted"> (@candidate.PostalCode)</span>
+                    }
+                </li>
+            }
+        </ul>
+    }
+</div>
+
+@code {
+    /// <summary>Eingabepause vor der Suche in ms (UC-01 Schritt 3).</summary>
+    private const int DebounceMs = 300;
+
+    private CancellationTokenSource? _debounceCts;
+    private IReadOnlyList<Location> _candidates = [];
+    private string _query = string.Empty;
+    private string? _notice;
+    private int _activeIndex = -1;
+
+    /// <summary>Meldet den ausgewählten Ort an den aufrufenden Parent; Laden erfolgt in S05.</summary>
+    [Parameter] public EventCallback<Location> OnLocationSelected { get; set; }
+
+    private async Task OnInputAsync(string value)
+    {
+        _query = value;
+        _notice = null;
+        _activeIndex = -1;
+        _debounceCts?.Cancel();
+        _debounceCts?.Dispose();
+        _debounceCts = new CancellationTokenSource();
+        var cts = _debounceCts;
+
+        // EC-01a: Eingabe nach Trim zu kurz → keine Anfrage, Hinweistext, Liste geleert.
+        if (TryHandleTooShortInput(value)) { return; }
+
+        await RunDebouncedSearchAsync(value, cts);
+        await InvokeAsync(StateHasChanged);
+    }
+
+    /// <summary>EC-01a: zu kurze Eingabe → keine Anfrage, Liste leeren, Hinweistext setzen.</summary>
+    /// <returns>True, wenn die Eingabe zu kurz ist und die Suche übersprungen werden muss.</returns>
+    private bool TryHandleTooShortInput(string value)
+    {
+        if (value.Trim().Length >= LocationSearchService.MIN_LENGTH) { return false; }
+
+        _candidates = [];
+        _notice = value.Length > 0
+            ? $"Bitte mindestens {LocationSearchService.MIN_LENGTH} Zeichen eingeben"
+            : null;
+        return true;
+    }
+
+    /// <summary>UC-01 Schritt 3: Debounce, Suche, veraltete Antworten verwerfen, Fehler als Hinweis (Entscheidung 5).</summary>
+    private async Task RunDebouncedSearchAsync(string value, CancellationTokenSource cts)
+    {
+        var ct = cts.Token;
+        try
+        {
+            await Task.Delay(DebounceMs, ct); // UC-01 Schritt 3: Debounce (Abbruch → OperationCanceledException)
+            var results = await Search.SearchAsync(value, ct);
+            if (!ReferenceEquals(cts, _debounceCts)) { return; } // veraltete Antwort verwerfen
+            _candidates = results;
+        }
+        catch (OperationCanceledException)
+        {
+            return; // neuere Eingabe hat die Suche ersetzt (UC-01 Schritt 3)
+        }
+        catch (WeatherServiceException ex)
+        {
+            if (!ReferenceEquals(cts, _debounceCts)) { return; }
+            // R1-08: der Suchbegriff wird bewusst nicht geloggt (Datenschutz).
+            Logger.LogWarning(ex, "Location search failed");
+            // Entscheidung 5: Suchfehler zeigen nur eine leere Liste + Hinweis, die Seite bricht nicht ab.
+            _candidates = [];
+            _notice = "Die Suche ist derzeit nicht möglich. Bitte versuchen Sie es später erneut.";
+        }
+    }
+
+    private async Task OnKeyDownAsync(KeyboardEventArgs args)
+    {
+        switch (args.Key)
+        {
+            // UC-01 Schritt 6: Auswahl per Pfeiltasten + Enter.
+            case "ArrowDown":
+                MoveActiveIndex(1);
+                break;
+            case "ArrowUp":
+                MoveActiveIndex(-1);
+                break;
+            case "Enter":
+                await SelectActiveAsync();
+                break;
+            case "Escape":
+                _debounceCts?.Cancel(); // R1-05: eine laufende Suche wird sofort abgebrochen
+                _candidates = [];
+                _activeIndex = -1;
+                break;
+        }
+    }
+
+    /// <summary>UC-01 Schritt 6: den aktiven Vorschlag auswählen, falls ein gültiger Index aktiv ist.</summary>
+    private async Task SelectActiveAsync()
+    {
+        if (_activeIndex < 0 || _activeIndex >= _candidates.Count) { return; }
+        await SelectLocationAsync(_candidates[_activeIndex]);
+    }
+
+    /// <summary>UC-01 Schritt 6: aktiven Vorschlag verschieben, mit Wrap-around an beiden Listenenden.</summary>
+    private void MoveActiveIndex(int delta)
+    {
+        if (_candidates.Count == 0) { return; }
+        var count = _candidates.Count;
+        _activeIndex = delta > 0
+            ? (_activeIndex + 1) % count
+            : _activeIndex <= 0 ? count - 1 : _activeIndex - 1;
+    }
+
+    private async Task SelectLocationAsync(Location location)
+    {
+        _debounceCts?.Cancel();
+        _debounceCts?.Dispose();
+        _debounceCts = null;
+        _candidates = [];
+        _activeIndex = -1;
+        _query = location.Name;
+        await OnLocationSelected.InvokeAsync(location);
+    }
+
+    public void Dispose()
+    {
+        _debounceCts?.Cancel();
+        _debounceCts?.Dispose();
+        _debounceCts = null;
+    }
+}

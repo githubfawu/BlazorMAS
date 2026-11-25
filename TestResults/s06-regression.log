@@ -1,0 +1,4 @@
+Testlauf f├╝r "C:\dev\BlazorMAS\BlazorMAS.Tests\bin\Debug\net10.0\BlazorMAS.Tests.dll" (.NETCoreApp,Version=v10.0)
+Insgesamt 1 Testdateien stimmten mit dem angegebenen Muster ├╝berein.
+
+Bestanden!   : Fehler:     0, erfolgreich:    86, ├╝bersprungen:     0, gesamt:    86, Dauer: 121 ms - BlazorMAS.Tests.dll (net10.0)
